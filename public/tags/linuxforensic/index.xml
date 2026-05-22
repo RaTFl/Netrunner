@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>LinuxForensic on The Netrunner Blog</title>
+    <link>https://ratfl.github.io/Netrunner/tags/linuxforensic/</link>
+    <description>Recent content in LinuxForensic on The Netrunner Blog</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Thu, 21 May 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://ratfl.github.io/Netrunner/tags/linuxforensic/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Análisis Forense de un Servidor Linux Comprometido - HTB Sherlock: LuckyShot</title>
+      <link>https://ratfl.github.io/Netrunner/posts/luckyshot/</link>
+      <pubDate>Thu, 21 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://ratfl.github.io/Netrunner/posts/luckyshot/</guid>
+      <description>&lt;p&gt; &lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;1.png&#34; alt=&#34;Fig 1&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt; &lt;/p&gt;&#xA;&lt;p&gt; &lt;/p&gt;&#xA;&lt;h2 id=&#34;el-incidente&#34;&gt;El incidente:&lt;/h2&gt;&#xA;&lt;p&gt;El gerente de TI de Techniqua-Solutions Corp es responsable de la gestión de la infraestructura de la empresa. Como parte de su trabajo diario, accede frecuentemente a los servidores y estaciones de trabajo de la compañía. Una mañana, descubrió que faltaban varios archivos críticos de la empresa, mientras que otros habían sido modificados o reemplazados por archivos desconocidos. Preocupado por una posible brecha de seguridad, informó del problema al equipo de seguridad. Como analistas de respuesta a incidentes, realizaremos un análisis forense digital sobre la imagen provista del sistema afectado (apodado &lt;code&gt;LuckyShot&lt;/code&gt;).&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
