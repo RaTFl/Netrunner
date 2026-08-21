@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="/Netrunner/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=Netrunner/livereload" data-no-instant defer></script>
   
     <title>Diseño e Implementación de Infraestructura de red segura Parte 2 :: The Netrunner Blog</title>
   
@@ -11,50 +11,50 @@
 
   <meta name="robots" content="noodp" />
 
-<link rel="canonical" href="https://ratfl.github.io/Netrunner/posts/red_segura2/" />
+<link rel="canonical" href="http://localhost:1313/Netrunner/posts/red_segura2/" />
 
 
 
 
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/buttons.min.86f6b4c106b6c6eb690ae5203d36b442c1f66f718ff4e8164fa86cf6c61ad641.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/buttons.min.86f6b4c106b6c6eb690ae5203d36b442c1f66f718ff4e8164fa86cf6c61ad641.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/code.min.d529ea4b2fb8d34328d7d31afc5466d5f7bc2f0bc9abdd98b69385335d7baee4.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/code.min.d529ea4b2fb8d34328d7d31afc5466d5f7bc2f0bc9abdd98b69385335d7baee4.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/fonts.min.5bb7ed13e1d00d8ff39ea84af26737007eb5051b157b86fc24487c94f3dc8bbe.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/fonts.min.5bb7ed13e1d00d8ff39ea84af26737007eb5051b157b86fc24487c94f3dc8bbe.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/footer.min.eb8dfc2c6a7eafa36cd3ba92d63e69e849e2200e0002a228d137f236b09ecd75.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/footer.min.eb8dfc2c6a7eafa36cd3ba92d63e69e849e2200e0002a228d137f236b09ecd75.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/gist.min.a751e8b0abe1ba8bc53ced52a38b19d8950fe78ca29454ea8c2595cf26aad5c0.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/gist.min.a751e8b0abe1ba8bc53ced52a38b19d8950fe78ca29454ea8c2595cf26aad5c0.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/header.min.75c7eb0e2872d95ff48109c6647d0223a38db52e2561dd87966eb5fc7c6bdac6.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/header.min.75c7eb0e2872d95ff48109c6647d0223a38db52e2561dd87966eb5fc7c6bdac6.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/main.min.36833afd348409fc6c3d09d0897c5833d9d5bf1ff31f5e60ea3ee42ce2b1268c.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/main.min.36833afd348409fc6c3d09d0897c5833d9d5bf1ff31f5e60ea3ee42ce2b1268c.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/menu.min.3c17467ebeb3d38663dce68f71f519901124fa5cbb4519b2fb0667a21e9aca39.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/menu.min.3c17467ebeb3d38663dce68f71f519901124fa5cbb4519b2fb0667a21e9aca39.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/pagination.min.bbb986dbce00a5ce5aca0504b7925fc1c581992a4bf57f163e5d69cc1db7d836.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/pagination.min.bbb986dbce00a5ce5aca0504b7925fc1c581992a4bf57f163e5d69cc1db7d836.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/post.min.e6dddd258e64c83e05cec0cd49c05216742d42fc8ecbfbe6b67083412b609bd3.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/post.min.e6dddd258e64c83e05cec0cd49c05216742d42fc8ecbfbe6b67083412b609bd3.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/syntax.min.a0773cce9310cb6d8ed23e50f005448facf29a53001b57e038828daa466b25c0.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/syntax.min.a0773cce9310cb6d8ed23e50f005448facf29a53001b57e038828daa466b25c0.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/terminal.min.e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/terminal.min.e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.css">
 
   
-  <link rel="stylesheet" href="https://ratfl.github.io/Netrunner/css/terms.min.b81791663c3790e738e571cdbf802312390d30e4b1d8dc9d814a5b5454d0ac11.css">
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/terms.min.b81791663c3790e738e571cdbf802312390d30e4b1d8dc9d814a5b5454d0ac11.css">
 
 
 
@@ -62,8 +62,8 @@
 
 
 
-<link rel="shortcut icon" href="https://ratfl.github.io/Netrunner/favicon.png">
-<link rel="apple-touch-icon" href="https://ratfl.github.io/Netrunner/apple-touch-icon.png">
+<link rel="shortcut icon" href="http://localhost:1313/Netrunner/favicon.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/Netrunner/apple-touch-icon.png">
 
 
 <meta name="twitter:card" content="summary" />
@@ -74,10 +74,10 @@
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Diseño e Implementación de Infraestructura de red segura Parte 2">
 <meta property="og:description" content="Segunda parte de implementación de seguridad en una red empresarial" />
-<meta property="og:url" content="https://ratfl.github.io/Netrunner/posts/red_segura2/" />
+<meta property="og:url" content="http://localhost:1313/Netrunner/posts/red_segura2/" />
 <meta property="og:site_name" content="The Netrunner Blog" />
 
-  <meta property="og:image" content="https://ratfl.github.io/Netrunner/og-image.png">
+  <meta property="og:image" content="http://localhost:1313/Netrunner/og-image.png">
 
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -109,14 +109,63 @@
   <header class="header">
   <div class="header__inner">
     <div class="header__logo">
-      <a href="https://ratfl.github.io/Netrunner/">
+      <a href="http://localhost:1313/Netrunner/">
         <div class="logo" style="font-family: monospace;">
           The Netrunner Blog
         </div>
       </a>
-      
     </div>
+    
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/Netrunner/about/">Acerca de</a></li>
+        
+      
+        
+          <li><a href="/Netrunner/posts/">Posts</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
   </div>
+  
+  <div class="subtitle" style="
+    font-size: 1em;
+    opacity: 0.85;
+    margin-top: 8px;
+    font-family: monospace;
+    color: #aaa;
+  ">
+    Walkthroughs, laboratorios y análisis de Ciberseguridad
+  </div>
+  
+  
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
+    
+      
+        
+          <li><a href="/Netrunner/about/" >Acerca de</a></li>
+        
+      
+        
+          <li><a href="/Netrunner/posts/" >Posts</a></li>
+        
+      
+      
+    
+  </ul>
+</nav>
+
+  
 </header>
 
 
@@ -124,34 +173,93 @@
     
 <article class="post">
   <h1 class="post-title">
-    <a href="https://ratfl.github.io/Netrunner/posts/red_segura2/">Diseño e Implementación de Infraestructura de red segura Parte 2</a>
+    <a href="http://localhost:1313/Netrunner/posts/red_segura2/">Diseño e Implementación de Infraestructura de red segura Parte 2</a>
   </h1>
   <div class="post-meta"><time class="post-date">2026-05-08</time></div>
 
   
     <span class="post-tags">
       
-      #<a href="https://ratfl.github.io/Netrunner/tags/redes/">Redes</a>&nbsp;
+      #<a href="http://localhost:1313/Netrunner/tags/redes/">Redes</a>&nbsp;
       
-      #<a href="https://ratfl.github.io/Netrunner/tags/arquitectura/">Arquitectura</a>&nbsp;
+      #<a href="http://localhost:1313/Netrunner/tags/arquitectura/">Arquitectura</a>&nbsp;
       
-      #<a href="https://ratfl.github.io/Netrunner/tags/pfsense/">pfSense</a>&nbsp;
+      #<a href="http://localhost:1313/Netrunner/tags/pfsense/">pfSense</a>&nbsp;
       
-      #<a href="https://ratfl.github.io/Netrunner/tags/dmz/">DMZ</a>&nbsp;
+      #<a href="http://localhost:1313/Netrunner/tags/dmz/">DMZ</a>&nbsp;
       
-      #<a href="https://ratfl.github.io/Netrunner/tags/openvpn/">OpenVPN</a>&nbsp;
+      #<a href="http://localhost:1313/Netrunner/tags/openvpn/">OpenVPN</a>&nbsp;
       
-      #<a href="https://ratfl.github.io/Netrunner/tags/suricata/">Suricata</a>&nbsp;
+      #<a href="http://localhost:1313/Netrunner/tags/suricata/">Suricata</a>&nbsp;
       
-      #<a href="https://ratfl.github.io/Netrunner/tags/wireshark/">Wireshark</a>&nbsp;
+      #<a href="http://localhost:1313/Netrunner/tags/wireshark/">Wireshark</a>&nbsp;
       
-      #<a href="https://ratfl.github.io/Netrunner/tags/hardening/">Hardening</a>&nbsp;
+      #<a href="http://localhost:1313/Netrunner/tags/hardening/">Hardening</a>&nbsp;
       
     </span>
   
   
 
 
+  
+    <div class="table-of-contents">
+      <h2>
+        Índice
+      </h2>
+      <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#-enfoque-del-proyecto">📘 Enfoque del Proyecto</a></li>
+      </ul>
+    </li>
+    <li><a href="#-en-este-post-parte-2">📖 En este post (Parte 2):</a></li>
+    <li><a href="#-1-de-router-cisco-a-pfsense-por-qué-este-cambio-es-crucial">🔥 1. De router Cisco a pfSense: por qué este cambio es crucial</a>
+      <ul>
+        <li><a href="#una-vez-instalado-pfsense-accedemos-a-su-interfaz-web-para-empezar-a-configurar-el-firewall">Una vez instalado pfSense, accedemos a su interfaz web para empezar a configurar el firewall:</a></li>
+      </ul>
+    </li>
+    <li><a href="#-2-reglas-de-firewall-el-corazón-de-la-segmentación">🚫 2. Reglas de firewall: el corazón de la segmentación</a>
+      <ul>
+        <li><a href="#-21-regla-que-permite-salida-desde-dmz-a-internet">✅ 2.1 Regla que permite salida desde DMZ a Internet</a></li>
+        <li><a href="#y-lo-comprobamos-haciendo-un-ping-a-8888-desde-el-servidor-web-vía-ssh">Y lo comprobamos haciendo un ping a <code>8.8.8.8</code> desde el servidor web (vía SSH):</a></li>
+        <li><a href="#-22-regla-que-bloquea-todo-tráfico-de-dmz-a-lan-la-más-importante">❌ 2.2 Regla que bloquea todo tráfico de DMZ a LAN (la más importante)</a></li>
+        <li><a href="#esto-es-exactamente-lo-que-evita-el-movimiento-lateral-el-atacante-queda-atrapado-en-la-dmz"><strong>Esto es exactamente lo que evita el movimiento lateral. El atacante queda atrapado en la DMZ</strong></a></li>
+        <li><a href="#-23-comunicación-legítima-lan--dmz-y-lan--internet">✅ 2.3 Comunicación legítima: LAN → DMZ y LAN → Internet</a></li>
+      </ul>
+    </li>
+    <li><a href="#-3-port-forwarding-dnat-publicando-servicios-de-forma-controlada">🔌 3. Port forwarding (DNAT): publicando servicios de forma controlada</a>
+      <ul>
+        <li><a href="#-importante-ssh-no-se-debe-de-exponer-directamente">🚨 Importante: SSH no se debe de exponer directamente</a></li>
+      </ul>
+    </li>
+    <li><a href="#-4-ids-suricata-detección-personalizada-de-los-ataques-que-encontramos-en-el-forense">🕵️‍♂️ 4. IDS Suricata: detección personalizada de los ataques que encontramos en el forense</a></li>
+    <li><a href="#-regla-1-detección-del-syn-scan">📡 Regla 1: Detección del SYN scan</a>
+      <ul>
+        <li><a href="#_alerta-generada_"><em>Alerta generada</em></a></li>
+        <li><a href="#qué-hace-esta-regla"><strong>¿Qué hace esta regla?</strong></a></li>
+        <li><a href="#-validación-lanzamos-un-escaneo-nmap-y-suricata-responde">✅ Validación: lanzamos un escaneo Nmap y Suricata responde</a></li>
+        <li><a href="#-regla-adicional-detección-de-ping">📡 Regla adicional: Detección de ping</a></li>
+        <li><a href="#_ping-desde-wan-a-pfsense_"><em>ping desde WAN a pfSense</em></a></li>
+        <li><a href="#_ping-detectado_"><em>ping detectado</em></a></li>
+        <li><a href="#_video-demostrativo_"><em>Video demostrativo:</em></a></li>
+        <li><a href="#-regla-2-detectar-el-ataque-original--post-a-upload">🌐 Regla 2: Detectar el ataque original – POST a <code>/upload</code></a></li>
+        <li><a href="#_alerta-generada_-1"><em>Alerta generada</em></a></li>
+        <li><a href="#-regla-3-detectar-fuerza-bruta-ssh">🔐 Regla 3: Detectar fuerza bruta SSH</a></li>
+      </ul>
+    </li>
+    <li><a href="#-5-openvpn-acceso-remoto-seguro-sin-exponer-rdpssh">🔐 5. OpenVPN: acceso remoto seguro sin exponer RDP/SSH</a></li>
+    <li><a href="#-fase-5-hardening-de-sistemas">🛡️ Fase 5: Hardening de Sistemas</a>
+      <ul>
+        <li><a href="#-51-seguridad-en-entornos-linux-ubuntu-server">🐧 5.1. Seguridad en Entornos Linux (Ubuntu Server)</a></li>
+        <li><a href="#-52-seguridad-en-windows-server-2019-active-directory">🪟 5.2. Seguridad en Windows Server 2019 (Active Directory)</a></li>
+      </ul>
+    </li>
+    <li><a href="#-conclusión-de-red-plana-a-defensa-en-profundidad">✅ Conclusión: De red plana a defensa en profundidad</a></li>
+    <li><a href="#-qué-sigue-centralización-de-logs-con-elk-un-waf-ligero-suricata-en-modo-ips-wazuh-mfa--quizás-en-una-próxima-implementación-pero-con-lo-que-ya-tenemos-ecosea-system-ya-no-es-un-blanco-fácil">📌 <strong>¿Qué sigue?</strong> Centralización de logs con ELK, un WAF ligero, Suricata en modo IPS, WAZUH, MFA ¿?. Quizás en una próxima implementación. Pero con lo que ya tenemos, EcoSea System ya no es un blanco fácil.</a></li>
+  </ul>
+</nav>
+    </div>
   
 
   <div class="post-content"><div>
@@ -509,6 +617,31 @@
       </div></div>
 
   
+    
+<div class="pagination">
+  <div class="pagination__title">
+    <span class="pagination__title-h"></span>
+    <hr />
+  </div>
+  <div class="pagination__buttons">
+    
+      <a href="http://localhost:1313/Netrunner/posts/luckyshot/" class="button inline prev">
+        &lt; [<span class="button__text">Análisis Forense de un Servidor Linux Comprometido - HTB Sherlock: LuckyShot</span>]
+      </a>
+    
+    
+      ::
+    
+    
+      <a href="http://localhost:1313/Netrunner/posts/red_segura/" class="button inline next">
+         [<span class="button__text">Diseño e Implementación de Infraestructura de red segura Parte 1</span>] &gt;
+      </a>
+    
+  </div>
+</div>
+
+
+  
 
   
     
@@ -521,25 +654,13 @@
   
     <footer class="footer">
   <div class="footer__inner">
-    
-      <div class="copyright">
-        <span>© 2026 Powered by <a href="https://gohugo.io">Hugo</a></span>
-    
-      <span>:: <a href="https://github.com/panr/hugo-theme-terminal" target="_blank">Theme</a> made by <a href="https://github.com/panr" target="_blank">panr</a></span>
-      </div>
+    <div class="copyright">
+      <span>© 2026 Raúl Torres</span>
+      <span style="margin: 0 10px;">•</span>
+      <a href="https://www.linkedin.com/in/ra%C3%BAl-torres-733061400/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
   </div>
 </footer>
-
-
-
-
-
-
-<script type="text/javascript" src="/Netrunner/bundle.min.js"></script>
-
-
-
-
 
   
 </div>

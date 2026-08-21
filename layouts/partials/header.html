@@ -6,17 +6,23 @@
           {{ .Site.Params.Logo.Text | default .Site.Title }}
         </div>
       </a>
-      {{ with .Site.Params.Subtitle }}
-      <div class="subtitle" style="
-        font-size: 0.85em; 
-        opacity: 0.7; 
-        margin-top: 5px; 
-        font-family: monospace;
-        color: #888;
-      ">
-        {{ . }}
-      </div>
-      {{ end }}
     </div>
+    {{ if len $.Site.Menus }}
+      {{ partial "mobile-menu.html" . }}
+    {{ end }}
   </div>
+  {{ with .Site.Params.Subtitle }}
+  <div class="subtitle" style="
+    font-size: 1em;
+    opacity: 0.85;
+    margin-top: 8px;
+    font-family: monospace;
+    color: #aaa;
+  ">
+    {{ . }}
+  </div>
+  {{ end }}
+  {{ if len $.Site.Menus }}
+    {{ partial "menu.html" . }}
+  {{ end }}
 </header>

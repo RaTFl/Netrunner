@@ -1,23 +1,32 @@
-
 baseURL = "https://ratfl.github.io/Netrunner/"
 languageCode = "es"
 title = "The Netrunner Blog"
 theme = "hugo-theme-terminal"
 
 [params]
-  [params.logo]
-    text = "The Netrunner Blog"
-
-  subtitle = "Walkthroughs, laboratorios y análisis de Ciberseguridad"
-  description = "Walkthroughs, laboratorios y análisis de ciberseguridad"
+  contentTypeName = "posts"
   themeColor = "dark"
   showReadingTime = true
   showCodeCopyButtons = true
   customCSS = ["css/custom.css"]
-	
+  
+  showMenuItems = 2
+  
+  # Configuración del Índice / TOC para el tema Terminal
+  toc = true
+  tocTitle = "Índice"
+
+  subtitle = "Walkthroughs, laboratorios y análisis de Ciberseguridad"
+  description = "Walkthroughs, laboratorios y análisis de ciberseguridad"
+
+  [params.logo]
+    text = "The Netrunner Blog"
+
+
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/RaTFl"
+
   [[params.socialIcons]]
     name = "linkedin"
     url = "https://www.linkedin.com/in/ra%C3%BAl-torres-733061400/"
@@ -32,3 +41,16 @@ theme = "hugo-theme-terminal"
   home = ["HTML", "RSS"]
 
 
+# Configuración del menú al final del archivo
+[menu]
+  [[menu.main]]
+    identifier = "about"
+    name = "Acerca de"
+    pageRef = "/about"
+    weight = 1
+
+  [[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    pageRef = "/posts"
+    weight = 2
