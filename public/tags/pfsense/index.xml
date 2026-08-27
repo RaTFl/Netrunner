@@ -6,8 +6,22 @@
     <description>Recent content in PfSense on The Netrunner Blog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Fri, 08 May 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 27 Aug 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/Netrunner/tags/pfsense/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Del JSON a Telegram: Pipeline de Alertas con IA sobre Wazuh y Agente MCP para Análisis Forense</title>
+      <link>http://localhost:1313/Netrunner/posts/mcp-telegram/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/posts/mcp-telegram/</guid>
+      <description>&lt;h2 id=&#34;el-objetivo&#34;&gt;El objetivo&lt;/h2&gt;&#xA;&lt;p&gt;Quería resolver dos problemas distintos del mismo lab: primero, que las alertas críticas de Wazuh llegaran traducidas y legibles a mi celular sin que tuviera que estar pegado al dashboard; segundo, tener una forma de pedirle a una IA un análisis forense profundo bajo demanda, sin que ese análisis dependiera de estar frente al SIEM.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;El resultado son &lt;strong&gt;dos capas independientes&lt;/strong&gt;, no un único &amp;ldquo;agente que todo lo hace&amp;rdquo;:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Infraestructura Segura Multi-Sitio: Integración de Domain Controller y pfSense con Wazuh SIEM en VPS</title>
+      <link>http://localhost:1313/Netrunner/posts/lab_de_monitoreo_h%C3%ADbrido/</link>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/posts/lab_de_monitoreo_h%C3%ADbrido/</guid>
+      <description>&lt;p&gt; &lt;/p&gt;&#xA;&lt;h2 id=&#34;el-objetivo&#34;&gt;El objetivo&lt;/h2&gt;&#xA;&lt;p&gt;Quería llevar mi lab de red al siguiente nivel: no solo levantar un dominio Windows y un firewall, sino conectar ese entorno con un SIEM real fuera del perímetro, de forma cifrada, y validar que la detección de amenazas funcionara de punta a punta.&lt;/p&gt;&#xA;&lt;p&gt;El resultado es un entorno virtualizado (DC, cliente Windows 10 y pfSense corriendo en el mismo equipo de laboratorio) que se conecta a un VPS contratado en Contabo mediante un túnel VPN site-to-site con WireGuard, donde vive el stack completo de Wazuh.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Diseño e Implementación de Infraestructura de red segura Parte 2</title>
       <link>http://localhost:1313/Netrunner/posts/red_segura2/</link>

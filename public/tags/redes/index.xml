@@ -6,8 +6,15 @@
     <description>Recent content in Redes on The Netrunner Blog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Fri, 08 May 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 22 Aug 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/Netrunner/tags/redes/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Infraestructura Segura Multi-Sitio: Integración de Domain Controller y pfSense con Wazuh SIEM en VPS</title>
+      <link>http://localhost:1313/Netrunner/posts/lab_de_monitoreo_h%C3%ADbrido/</link>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/posts/lab_de_monitoreo_h%C3%ADbrido/</guid>
+      <description>&lt;p&gt; &lt;/p&gt;&#xA;&lt;h2 id=&#34;el-objetivo&#34;&gt;El objetivo&lt;/h2&gt;&#xA;&lt;p&gt;Quería llevar mi lab de red al siguiente nivel: no solo levantar un dominio Windows y un firewall, sino conectar ese entorno con un SIEM real fuera del perímetro, de forma cifrada, y validar que la detección de amenazas funcionara de punta a punta.&lt;/p&gt;&#xA;&lt;p&gt;El resultado es un entorno virtualizado (DC, cliente Windows 10 y pfSense corriendo en el mismo equipo de laboratorio) que se conecta a un VPS contratado en Contabo mediante un túnel VPN site-to-site con WireGuard, donde vive el stack completo de Wazuh.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Diseño e Implementación de Infraestructura de red segura Parte 2</title>
       <link>http://localhost:1313/Netrunner/posts/red_segura2/</link>

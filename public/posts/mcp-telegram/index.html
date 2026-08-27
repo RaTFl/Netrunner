@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/Netrunner/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=Netrunner/livereload" data-no-instant defer></script>
+  
+    <title>Del JSON a Telegram: Pipeline de Alertas con IA sobre Wazuh y Agente MCP para Análisis Forense :: The Netrunner Blog</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Un pipeline automático enriquece con IA las alertas críticas de Wazuh y las envía a Telegram, mientras un agente MCP separado permite investigación forense bajo demanda desde Cherry Studio." />
+<meta name="keywords" content="" />
+
+  <meta name="robots" content="noodp" />
+
+<link rel="canonical" href="http://localhost:1313/Netrunner/posts/mcp-telegram/" />
+
+
+
+
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/buttons.min.86f6b4c106b6c6eb690ae5203d36b442c1f66f718ff4e8164fa86cf6c61ad641.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/code.min.d529ea4b2fb8d34328d7d31afc5466d5f7bc2f0bc9abdd98b69385335d7baee4.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/fonts.min.5bb7ed13e1d00d8ff39ea84af26737007eb5051b157b86fc24487c94f3dc8bbe.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/footer.min.eb8dfc2c6a7eafa36cd3ba92d63e69e849e2200e0002a228d137f236b09ecd75.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/gist.min.a751e8b0abe1ba8bc53ced52a38b19d8950fe78ca29454ea8c2595cf26aad5c0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/header.min.75c7eb0e2872d95ff48109c6647d0223a38db52e2561dd87966eb5fc7c6bdac6.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/main.min.36833afd348409fc6c3d09d0897c5833d9d5bf1ff31f5e60ea3ee42ce2b1268c.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/menu.min.3c17467ebeb3d38663dce68f71f519901124fa5cbb4519b2fb0667a21e9aca39.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/pagination.min.bbb986dbce00a5ce5aca0504b7925fc1c581992a4bf57f163e5d69cc1db7d836.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/post.min.e6dddd258e64c83e05cec0cd49c05216742d42fc8ecbfbe6b67083412b609bd3.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/syntax.min.a0773cce9310cb6d8ed23e50f005448facf29a53001b57e038828daa466b25c0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/terminal.min.e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/terms.min.b81791663c3790e738e571cdbf802312390d30e4b1d8dc9d814a5b5454d0ac11.css">
+
+
+
+
+
+
+
+<link rel="shortcut icon" href="http://localhost:1313/Netrunner/favicon.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/Netrunner/apple-touch-icon.png">
+
+
+<meta name="twitter:card" content="summary" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Del JSON a Telegram: Pipeline de Alertas con IA sobre Wazuh y Agente MCP para Análisis Forense">
+<meta property="og:description" content="Un pipeline automático enriquece con IA las alertas críticas de Wazuh y las envía a Telegram, mientras un agente MCP separado permite investigación forense bajo demanda desde Cherry Studio." />
+<meta property="og:url" content="http://localhost:1313/Netrunner/posts/mcp-telegram/" />
+<meta property="og:site_name" content="The Netrunner Blog" />
+
+  <meta property="og:image" content="http://localhost:1313/Netrunner/og-image.png">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+
+
+  <meta property="article:published_time" content="2026-08-27 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/Netrunner/css/custom.css">
+
+
+</head>
+<body>
+
+
+<div class="container">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="http://localhost:1313/Netrunner/">
+        <div class="logo" style="font-family: monospace;">
+          The Netrunner Blog
+        </div>
+      </a>
+    </div>
+    
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/Netrunner/about/">Acerca de</a></li>
+        
+      
+        
+          <li><a href="/Netrunner/posts/">Posts</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
+  </div>
+  
+  <div class="subtitle" style="
+    font-size: 1em;
+    opacity: 0.85;
+    margin-top: 8px;
+    font-family: monospace;
+    color: #aaa;
+  ">
+    Walkthroughs, laboratorios y análisis de Ciberseguridad
+  </div>
+  
+  
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
+    
+      
+        
+          <li><a href="/Netrunner/about/" >Acerca de</a></li>
+        
+      
+        
+          <li><a href="/Netrunner/posts/" >Posts</a></li>
+        
+      
+      
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<article class="post">
+  <h1 class="post-title">
+    <a href="http://localhost:1313/Netrunner/posts/mcp-telegram/">Del JSON a Telegram: Pipeline de Alertas con IA sobre Wazuh y Agente MCP para Análisis Forense</a>
+  </h1>
+  <div class="post-meta"><time class="post-date">2026-08-27</time></div>
+
+  
+    <span class="post-tags">
+      
+      #<a href="http://localhost:1313/Netrunner/tags/proyecto/">Proyecto</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/mcp/">MCP</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/ia/">IA</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/wazuh/">Wazuh</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/telegram/">Telegram</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/deepseek/">DeepSeek</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/docker/">Docker</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/pfsense/">pfSense</a>&nbsp;
+      
+    </span>
+  
+  
+
+
+  
+    <div class="table-of-contents">
+      <h2>
+        Índice
+      </h2>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#el-objetivo">El objetivo</a></li>
+    <li><a href="#-arquitectura-dos-capas-no-un-solo-agente">🗺️ Arquitectura: dos capas, no un solo agente</a></li>
+    <li><a href="#-capa-1-notificaciones-automáticas-a-telegram">📡 Capa 1: notificaciones automáticas a Telegram</a></li>
+    <li><a href="#-capa-2-agente-mcp-para-investigación-bajo-demanda">🖥️ Capa 2: agente MCP para investigación bajo demanda</a></li>
+    <li><a href="#-análisis-forense-bajo-demanda-qué-entrega-el-llm">🔎 Análisis forense bajo demanda: qué entrega el LLM</a></li>
+    <li><a href="#-troubleshooting-que-vale-la-pena-mencionar">🐞 Troubleshooting que vale la pena mencionar.</a></li>
+    <li><a href="#-próximos-pasos">💡 Próximos pasos</a></li>
+  </ul>
+</nav>
+    </div>
+  
+
+  <div class="post-content"><div>
+        <p> </p>
+<hr>
+<p> </p>
+<h2 id="el-objetivo">El objetivo<a href="#el-objetivo" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>Quería resolver dos problemas distintos del mismo lab: primero, que las alertas críticas de Wazuh llegaran traducidas y legibles a mi celular sin que tuviera que estar pegado al dashboard; segundo, tener una forma de pedirle a una IA un análisis forense profundo bajo demanda, sin que ese análisis dependiera de estar frente al SIEM.</p>
+<p><strong><code>El resultado son dos capas independientes, no un único &quot;agente que todo lo hace&quot;:</code></strong></p>
+<ol>
+<li>Un <strong>pipeline automático y pasivo</strong> -&gt; un script en el propio Wazuh Manager que enriquece con IA solo las alertas que superan un filtro de reglas, y las empuja a Telegram.</li>
+<li>Un <strong>agente MCP interactivo</strong> -&gt; invocado manualmente desde Cherry Studio, que le da a un LLM acceso de solo lectura a los logs reales para hacer investigación forense bajo demanda.</li>
+</ol>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-arquitectura-dos-capas-no-un-solo-agente">🗺️ Arquitectura: dos capas, no un solo agente<a href="#-arquitectura-dos-capas-no-un-solo-agente" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>Capa <span style="color:#ae81ff">1</span> <span style="color:#f92672">(</span>automática<span style="color:#f92672">)</span>:
+</span></span><span style="display:flex;"><span>Wazuh Manager → wazuh-integratord → custom-deepseek.py
+</span></span><span style="display:flex;"><span>   → filtro por ID de regla → caché de flood control <span style="color:#f92672">(</span>/tmp<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>   → DeepSeek API → Telegram Bot
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Capa <span style="color:#ae81ff">2</span> <span style="color:#f92672">(</span>bajo demanda<span style="color:#f92672">)</span>:
+</span></span><span style="display:flex;"><span>Cherry Studio <span style="color:#f92672">(</span>local<span style="color:#f92672">)</span> → túnel SSH dedicado
+</span></span><span style="display:flex;"><span>   → contenedor Docker efímero <span style="color:#f92672">(</span>--rm -i<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>   → Servidor MCP <span style="color:#f92672">(</span>src/main.py<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>       ├─ check_wazuh_status  → API Wazuh <span style="color:#f92672">(</span>auth<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>       └─ get_wazuh_alerts    → alerts.json montado :ro
+</span></span><span style="display:flex;"><span>   → LLM analiza el JSON real en el chat
+</span></span></code></pre></div><p> </p>
+<p>La distinción importa: el script de Telegram <strong>no usa IA para decidir si algo es una amenaza</strong>, decide por una lista fija de IDs de reglas Wazuh. La IA solo entra para <em>redactar</em> el reporte. El agente MCP, en cambio, sí expone datos crudos a un LLM para que razonesobre ellos, pero <strong>nunca se ejecuta solo</strong>, cada consulta la dispara el analista a mano, con un prompt explícito.</p>
+<p><img src="1" alt="Fig 1"></p>
+<p><code>Estructura real del proyecto del agente MCP: Dockerfile, deploy.sh, requirements.txt y src/main.py.</code></p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-capa-1-notificaciones-automáticas-a-telegram">📡 Capa 1: notificaciones automáticas a Telegram<a href="#-capa-1-notificaciones-automáticas-a-telegram" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>El script <code>custom-deepseek.py</code> vive en <code>/var/ossec/integrations/</code> de la VPS y Wazuh lo invoca automáticamente vía <code>wazuh-integratord</code> cada vez que se genera una alerta, pero solo actúa si el ID de regla está en la lista permitida:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>REGLAS_PERMITIDAS <span style="color:#f92672">=</span> [<span style="color:#e6db74">&#34;5503&#34;</span>, <span style="color:#e6db74">&#34;5760&#34;</span>, <span style="color:#e6db74">&#34;31509&#34;</span>, <span style="color:#e6db74">&#34;100102&#34;</span>]
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> rule_id <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> REGLAS_PERMITIDAS:
+</span></span><span style="display:flex;"><span>    sys<span style="color:#f92672">.</span>exit(<span style="color:#ae81ff">0</span>)
+</span></span></code></pre></div><p><strong>Control de inundación (flood control):</strong> para el caso de escaneos de puertos (regla <code>100102</code> de pfSense), el script no dispara una alerta por cada paquete bloqueado, acumula timestamps en un caché en <code>/tmp</code> durante una ventana de tiempo, y solo emite <strong>una</strong> alerta consolidada al cruzar el umbral:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>TIME_WINDOW <span style="color:#f92672">=</span> <span style="color:#ae81ff">20</span>      <span style="color:#75715e"># segundos</span>
+</span></span><span style="display:flex;"><span>THRESHOLD_ALERT <span style="color:#f92672">=</span> <span style="color:#ae81ff">5</span>   <span style="color:#75715e"># subir a 30+ en producción real</span>
+</span></span></code></pre></div><p> </p>
+<p><img src="tel1" alt="Fig 2"></p>
+<p><code>Resultado real: 30 bloqueos individuales consolidados en un solo mensaje de Telegram.</code></p>
+<p> </p>
+<p>El reporte lo redacta DeepSeek a partir de un system prompt fijo que exige: qué ocurrió, IP de origen, y dos acciones de mitigación, en español, con emojis, máximo 4 párrafos. Cuando la alerta ya trae una técnica MITRE identificable (como un intento de fuerza bruta contra <code>/wp-login.php</code>), el modelo la incluye directamente en el reporte:</p>
+<p> </p>
+<p><img src="tel2" alt="Fig 3"></p>
+<p> </p>
+<p><strong><code>Hardening del script:</code></strong></p>
+<ul>
+<li>Propiedad <code>root:wazuh</code> y permisos <code>750</code> — solo el grupo del SIEM puede ejecutarlo.</li>
+<li>El validador XML de <code>ossec.conf</code> <strong>rechaza etiquetas personalizadas</strong> dentro de <code>&lt;integration&gt;</code> — solo acepta <code>&lt;name&gt;</code>, <code>&lt;hook_url&gt;</code> y <code>&lt;alert_format&gt;</code>. Por eso todo el filtrado de reglas vive en el backend de Python, no en el XML.</li>
+<li>Las credenciales (API key de DeepSeek, token de Telegram, chat ID) viajan compactadas en un solo string dentro de <code>&lt;hook_url&gt;</code>, separadas por <code>;</code>, no hay forma de declarar campos separados en el esquema oficial.</li>
+<li>Como <code>ossec.log</code> puede imprimir argumentos de ejecución en texto plano durante depuración, es obligatorio <strong>rotar las API keys y tokens</strong> después de las pruebas.</li>
+</ul>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-capa-2-agente-mcp-para-investigación-bajo-demanda">🖥️ Capa 2: agente MCP para investigación bajo demanda<a href="#-capa-2-agente-mcp-para-investigación-bajo-demanda" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>El agente expone dos herramientas al LLM a través del SDK oficial de MCP:</p>
+<ul>
+<li><strong><code>check_wazuh_status</code></strong> —&gt; autentica contra la API real de Wazuh (<code>/security/user/authenticate</code>) para confirmar que el manager responde.</li>
+<li><strong><code>get_wazuh_alerts</code></strong> —&gt; lee directamente <code>alerts.json</code>, <strong>montado como volumen de solo lectura</strong> dentro del contenedor, filtrando por nivel mínimo de severidad y un límite de resultados.</li>
+</ul>
+<p><strong>Por qué solo lectura importa:</strong> el archivo real de logs (<code>/var/ossec/logs/alerts/alerts.json</code>) se monta con el flag <code>:ro</code>. La IA puede leer la telemetría, pero es <strong>físicamente incapaz de alterarla o borrarla</strong> — no es una política, es una restricción a nivel de sistema de archivos.</p>
+<p><strong>Por qué contenedores efímeros:</strong> en vez de dejar el agente corriendo en segundo plano (lo cual, además, causaba un bucle de reinicio por EOF en el canal stdio), el cliente local dispara un contenedor nuevo por cada consulta:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ssh <span style="color:#f92672">-</span>T <span style="color:#f92672">-</span>p <span style="color:#f92672">&lt;</span>PUERTO_SSH<span style="color:#f92672">&gt;</span> <span style="color:#f92672">-</span>i <span style="color:#f92672">/</span>home<span style="color:#f92672">/</span>usuario<span style="color:#f92672">/.</span>ssh<span style="color:#f92672">/</span>id_mcp usuario<span style="color:#f92672">@&lt;</span>TU_IP_VPS<span style="color:#f92672">&gt;</span> \
+</span></span><span style="display:flex;"><span>  docker run <span style="color:#f92672">--</span>rm <span style="color:#f92672">-</span>i <span style="color:#f92672">--</span>env<span style="color:#f92672">-</span>file <span style="color:#f92672">/</span>home<span style="color:#f92672">/</span>usuario<span style="color:#f92672">/</span>mcp<span style="color:#f92672">-</span>agent<span style="color:#f92672">/.</span>env \
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">-</span>v <span style="color:#f92672">/</span>var<span style="color:#f92672">/</span>ossec<span style="color:#f92672">/</span>logs<span style="color:#f92672">/</span>alerts<span style="color:#f92672">/</span>alerts<span style="color:#f92672">.</span>json:<span style="color:#f92672">/</span>app<span style="color:#f92672">/</span>alerts<span style="color:#f92672">.</span>json:ro \
+</span></span><span style="display:flex;"><span>  mcp<span style="color:#f92672">-</span>security<span style="color:#f92672">-</span>agent:latest python src<span style="color:#f92672">/</span>main<span style="color:#f92672">.</span>py
+</span></span></code></pre></div><p>El resultado: <strong>0 MB de RAM en reposo</strong>, y entre 30-50 MB solo durante los segundos que dura cada consulta. El túnel usa una llave <code>ed25519</code> dedicada exclusivamente a este agente, y el usuario de la VPS está en el grupo <code>docker</code> para no depender de <code>sudo</code> interactivo (que un cliente automatizado no puede resolver).</p>
+<p><strong>Detalle de integración con Cherry Studio</strong> que vale la pena documentar porque no es obvio, hay que activar el ícono del martillo 🔨 <strong>dentro de cada ventana de chat</strong> para autorizar la ejecución de herramientas en esa conversación puntual.</p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-análisis-forense-bajo-demanda-qué-entrega-el-llm">🔎 Análisis forense bajo demanda: qué entrega el LLM<a href="#-análisis-forense-bajo-demanda-qué-entrega-el-llm" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>Cuando le pido al agente algo como:</p>
+<blockquote>
+<p><em>&ldquo;Ejecuta la herramienta get_wazuh_alerts con un límite de 15. Analiza el JSON crudo devuelto del servidor real.&rdquo;</em></p>
+</blockquote>
+<p>El modelo recibe los eventos reales (no simulados) y devuelve un desglose forense completo: IOC, geolocalización de la IP atacante, táctica y sub-técnica MITRE ATT&amp;CK, y el log original esperado, todo estructurado en tabla:</p>
+<p><img src="cherry1" alt="Fig 4"></p>
+<p>Un detalle de diseño de prompt que marcó la diferencia: usar <strong>lenguaje imperativo explícito</strong> (&ldquo;Ejecuta de forma obligatoria&hellip;&rdquo;) en vez de pedirlo de forma conversacional, tiende a mejorar el nivel de detalle del análisis.</p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-troubleshooting-que-vale-la-pena-mencionar">🐞 Troubleshooting que vale la pena mencionar.<a href="#-troubleshooting-que-vale-la-pena-mencionar" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<ul>
+<li><strong>Bucle de reinicio del contenedor:</strong> al correrlo con <code>-d</code> en segundo plano, <code>stdin</code> recibía EOF inmediato, el transporte stdio lo interpretaba como cierre de sesión legítimo, y Docker lo reiniciaba en bucle. Se resolvió cambiando todo el paradigma a contenedores efímeros bajo demanda.</li>
+<li><strong><code>ENOENT</code> / <code>Connection closed</code> en Cherry Studio:</strong> Node.js (<code>spawn</code>) no interpreta bien comandos compuestos como un solo string. Hubo que desglosar cada argumento en una línea separada, sin espacios residuales, y usar rutas absolutas — el entorno de Cherry Studio no resuelve <code>~</code> ni <code>$HOME</code>.</li>
+<li><strong>Inestabilidad del SDK de MCP:</strong> cambios de firma entre subversiones rompían <code>server.get_capabilities()</code>. Se resolvió delegando la inicialización al método dinámico <code>server.create_initialization_options()</code>.</li>
+</ul>
+<p> </p>
+<h2 id="-próximos-pasos">💡 Próximos pasos<a href="#-próximos-pasos" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<ul>
+<li>Subir <code>THRESHOLD_ALERT</code> del flood control a un valor realista de producción (30+), el actual (5) es solo para pruebas.</li>
+<li>Evaluar una LLM local para el análisis forense, evitando enviar telemetría a una API pública.</li>
+<li>Rotar periódicamente la API key de DeepSeek, el token de Telegram y la llave SSH dedicada del agente.</li>
+<li>Ampliar el set de reglas permitidas en el pipeline automático más allá de fuerza bruta y escaneos.</li>
+</ul>
+
+      </div></div>
+
+  
+    
+<div class="pagination">
+  <div class="pagination__title">
+    <span class="pagination__title-h"></span>
+    <hr />
+  </div>
+  <div class="pagination__buttons">
+    
+    
+    
+      <a href="http://localhost:1313/Netrunner/posts/lab_de_monitoreo_h%C3%ADbrido/" class="button inline next">
+         [<span class="button__text">Infraestructura Segura Multi-Sitio: Integración de Domain Controller y pfSense con Wazuh SIEM en VPS</span>] &gt;
+      </a>
+    
+  </div>
+</div>
+
+
+  
+
+  
+    
+
+  
+</article>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    <div class="copyright">
+      <span>© 2026 Raúl Torres</span>
+      <span style="margin: 0 10px;">•</span>
+      <a href="https://www.linkedin.com/in/ra%C3%BAl-torres-733061400/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+  
+</div>
+
+</body>
+</html>

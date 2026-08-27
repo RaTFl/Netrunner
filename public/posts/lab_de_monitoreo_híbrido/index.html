@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/Netrunner/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=Netrunner/livereload" data-no-instant defer></script>
+  
+    <title>Infraestructura Segura Multi-Sitio: Integración de Domain Controller y pfSense con Wazuh SIEM en VPS :: The Netrunner Blog</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Diseño e implementación de un lab con Domain Controller, cliente Windows 10, firewall pfSense y un SIEM Wazuh alojado en un VPS externo, interconectados por un túnel VPN site-to-site con WireGuard." />
+<meta name="keywords" content="" />
+
+  <meta name="robots" content="noodp" />
+
+<link rel="canonical" href="http://localhost:1313/Netrunner/posts/lab_de_monitoreo_h%C3%ADbrido/" />
+
+
+
+
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/buttons.min.86f6b4c106b6c6eb690ae5203d36b442c1f66f718ff4e8164fa86cf6c61ad641.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/code.min.d529ea4b2fb8d34328d7d31afc5466d5f7bc2f0bc9abdd98b69385335d7baee4.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/fonts.min.5bb7ed13e1d00d8ff39ea84af26737007eb5051b157b86fc24487c94f3dc8bbe.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/footer.min.eb8dfc2c6a7eafa36cd3ba92d63e69e849e2200e0002a228d137f236b09ecd75.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/gist.min.a751e8b0abe1ba8bc53ced52a38b19d8950fe78ca29454ea8c2595cf26aad5c0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/header.min.75c7eb0e2872d95ff48109c6647d0223a38db52e2561dd87966eb5fc7c6bdac6.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/main.min.36833afd348409fc6c3d09d0897c5833d9d5bf1ff31f5e60ea3ee42ce2b1268c.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/menu.min.3c17467ebeb3d38663dce68f71f519901124fa5cbb4519b2fb0667a21e9aca39.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/pagination.min.bbb986dbce00a5ce5aca0504b7925fc1c581992a4bf57f163e5d69cc1db7d836.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/post.min.e6dddd258e64c83e05cec0cd49c05216742d42fc8ecbfbe6b67083412b609bd3.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/syntax.min.a0773cce9310cb6d8ed23e50f005448facf29a53001b57e038828daa466b25c0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/terminal.min.e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/terms.min.b81791663c3790e738e571cdbf802312390d30e4b1d8dc9d814a5b5454d0ac11.css">
+
+
+
+
+
+
+
+<link rel="shortcut icon" href="http://localhost:1313/Netrunner/favicon.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/Netrunner/apple-touch-icon.png">
+
+
+<meta name="twitter:card" content="summary" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Infraestructura Segura Multi-Sitio: Integración de Domain Controller y pfSense con Wazuh SIEM en VPS">
+<meta property="og:description" content="Diseño e implementación de un lab con Domain Controller, cliente Windows 10, firewall pfSense y un SIEM Wazuh alojado en un VPS externo, interconectados por un túnel VPN site-to-site con WireGuard." />
+<meta property="og:url" content="http://localhost:1313/Netrunner/posts/lab_de_monitoreo_h%C3%ADbrido/" />
+<meta property="og:site_name" content="The Netrunner Blog" />
+
+  <meta property="og:image" content="http://localhost:1313/Netrunner/og-image.png">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+
+
+  <meta property="article:published_time" content="2026-08-22 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/Netrunner/css/custom.css">
+
+
+</head>
+<body>
+
+
+<div class="container">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="http://localhost:1313/Netrunner/">
+        <div class="logo" style="font-family: monospace;">
+          The Netrunner Blog
+        </div>
+      </a>
+    </div>
+    
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/Netrunner/about/">Acerca de</a></li>
+        
+      
+        
+          <li><a href="/Netrunner/posts/">Posts</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
+  </div>
+  
+  <div class="subtitle" style="
+    font-size: 1em;
+    opacity: 0.85;
+    margin-top: 8px;
+    font-family: monospace;
+    color: #aaa;
+  ">
+    Walkthroughs, laboratorios y análisis de Ciberseguridad
+  </div>
+  
+  
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
+    
+      
+        
+          <li><a href="/Netrunner/about/" >Acerca de</a></li>
+        
+      
+        
+          <li><a href="/Netrunner/posts/" >Posts</a></li>
+        
+      
+      
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<article class="post">
+  <h1 class="post-title">
+    <a href="http://localhost:1313/Netrunner/posts/lab_de_monitoreo_h%C3%ADbrido/">Infraestructura Segura Multi-Sitio: Integración de Domain Controller y pfSense con Wazuh SIEM en VPS</a>
+  </h1>
+  <div class="post-meta"><time class="post-date">2026-08-22</time></div>
+
+  
+    <span class="post-tags">
+      
+      #<a href="http://localhost:1313/Netrunner/tags/redes/">Redes</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/arquitectura/">Arquitectura</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/pfsense/">pfSense</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/activedirectory/">ActiveDirectory</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/wireguard/">Wireguard</a>&nbsp;
+      
+    </span>
+  
+  
+
+
+  
+    <div class="table-of-contents">
+      <h2>
+        Índice
+      </h2>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#el-objetivo">El objetivo</a></li>
+    <li><a href="#-arquitecturaa">🗺️ Arquitecturaa</a></li>
+    <li><a href="#-active-directory-identidad-centralizada">🏢 Active Directory: identidad centralizada#</a></li>
+    <li><a href="#ensp"> </a></li>
+    <li><a href="#-pfsense-perímetro-con-deny-all">🧱 pfSense: perímetro con deny-all</a></li>
+    <li><a href="#-wireguard-por-qué-site-to-site-y-no-exponer-nada-directo">🔐 WireGuard: por qué site-to-site y no exponer nada directo</a></li>
+    <li><a href="#-wazuh-detección-y-respuesta-activa">🛡️ Wazuh: detección y respuesta activa</a></li>
+    <li><a href="#-hardening-adicional">🔧 Hardening adicional</a></li>
+    <li><a href="#nbsp"> </a></li>
+    <li><a href="#-resultados-de-validación">✅ Resultados de validación</a></li>
+    <li><a href="#-próximos-pasos">💡 Próximos pasos</a></li>
+  </ul>
+</nav>
+    </div>
+  
+
+  <div class="post-content"><div>
+        <p> </p>
+<h2 id="el-objetivo">El objetivo<a href="#el-objetivo" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>Quería llevar mi lab de red al siguiente nivel: no solo levantar un dominio Windows y un firewall, sino conectar ese entorno con un SIEM real fuera del perímetro, de forma cifrada, y validar que la detección de amenazas funcionara de punta a punta.</p>
+<p>El resultado es un entorno virtualizado (DC, cliente Windows 10 y pfSense corriendo en el mismo equipo de laboratorio) que se conecta a un VPS contratado en Contabo mediante un túnel VPN site-to-site con WireGuard, donde vive el stack completo de Wazuh.</p>
+<p> </p>
+<p><img src="1" alt="Fig 1"></p>
+<p> </p>
+<p><img src="2" alt="Fig 2"></p>
+<p> 
+ </p>
+<hr>
+<p> </p>
+<h2 id="-arquitecturaa">🗺️ Arquitecturaa<a href="#-arquitecturaa" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p> </p>
+<p><img src="arquitectura.png" alt="Fig 3"></p>
+<p> </p>
+<ul>
+<li><strong>Red local:</strong> 192.168.10.0/24 — DC01 (Windows Server) y un cliente Windows 10, ambos detrás de pfSense.</li>
+<li><strong>Túnel VPN:</strong> WireGuard site-to-site entre pfSense (10.0.0.2) y el VPS (10.0.0.1), sobre la red de tránsito 10.0.0.0/24.</li>
+<li><strong>VPS (Ubuntu Server):</strong> aloja el stack Wazuh completo en modalidad all-in-one (Manager, Indexer, Dashboard).</li>
+<li>Todo el tráfico saliente de la red local hacia el exterior se fuerza a pasar por el túnel, no hay salida directa a Internet sin cifrar.</li>
+</ul>
+<p> </p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>📌 Stack utilizado:
+</span></span><span style="display:flex;"><span>   - Directorio: Active Directory Domain Services (Windows Server)
+</span></span><span style="display:flex;"><span>   - Firewall: pfSense Community Edition
+</span></span><span style="display:flex;"><span>   - VPN: WireGuard (site-to-site)
+</span></span><span style="display:flex;"><span>   - SIEM: Wazuh (Manager + Indexer + Dashboard, all-in-one)
+</span></span><span style="display:flex;"><span>   - Cloud: VPS Ubuntu Server (Contabo)
+</span></span></code></pre></div><p> </p>
+<hr>
+<p> </p>
+<h2 id="-active-directory-identidad-centralizada">🏢 Active Directory: identidad centralizada#<a href="#-active-directory-identidad-centralizada" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>Se desplegó un controlador de dominio con AD DS, integrando DHCP y DNS en el mismo servidor. La razón: como todos los clientes son Windows y deben quedar unidos al dominio, centralizar ambos servicios asegura que los equipos registren sus entradas DNS dinámicamente y reciban IP de forma coherente con la autenticación, desde el arranque de cada estación.</p>
+<p>Sobre esa base se desplegó una GPO de hardening (GPO_Hardening_Seguridad) para restringir el acceso al panel de control y mitigar intentos de fuerza bruta local, política de bloqueo de cuenta tras 5 intentos fallidos, con 30 minutos de duración.</p>
+<p> </p>
+<p><img src="gpo" alt="Fig 4"></p>
+<h2 id="ensp"> <a href="#ensp" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p> </p>
+<h2 id="-pfsense-perímetro-con-deny-all">🧱 pfSense: perímetro con deny-all<a href="#-pfsense-perímetro-con-deny-all" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>El firewall se configuró bajo una política de denegación por defecto. Dos decisiones puntuales valen la pena destacar:</p>
+<p>DHCP interno deshabilitado en pfSense: para evitar cualquier conflicto con el servidor DHCP de producción (el propio Windows Server), dejándolo como única fuente autorizada de asignación de IP.
+Salida forzada por el túnel: la regla de LAN redirige todo el tráfico saliente hacia la interfaz WireGuard en lugar de permitir salida directa a Internet. Aunque la regla diga &ldquo;cualquier destino&rdquo;, en la práctica todo sale cifrado.</p>
+<p> </p>
+<p><img src="pfsensedhcp" alt="Fig 5"></p>
+<p> 
+ </p>
+<ul>
+<li><strong>Validación:</strong> un escaneo de puertos con <strong>nmap -sS -sV -p- -Pn</strong> contra la interfaz WAN desde una máquina externa fue bloqueado en su totalidad, el log del firewall muestra la regla Default deny rule IPv4 descartando cada intento en tiempo real.</li>
+</ul>
+<p> </p>
+<p><img src="nmapscan" alt="Fig 6"></p>
+<p> 
+ </p>
+<hr>
+<p> </p>
+<h2 id="-wireguard-por-qué-site-to-site-y-no-exponer-nada-directo">🔐 WireGuard: por qué site-to-site y no exponer nada directo<a href="#-wireguard-por-qué-site-to-site-y-no-exponer-nada-directo" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>La decisión de diseño central del proyecto: en vez de exponer los puertos de administración y recepción de telemetría del SIEM directamente a Internet, se estableció un túnel cifrado permanente entre pfSense y el VPS. Esto reduce la superficie de ataque de forma directa, todo el tráfico de control y los eventos de seguridad viajan por el túnel, nunca por la red pública.</p>
+<p> </p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>📌 Direccionamiento del túnel:
+</span></span><span style="display:flex;"><span>   - pfSense (Spoke): 10.0.0.2
+</span></span><span style="display:flex;"><span>   - VPS (Hub):       10.0.0.1
+</span></span><span style="display:flex;"><span>   - Red de tránsito:  10.0.0.0/24
+</span></span></code></pre></div><p> </p>
+<p><img src="wgconf.png" alt="Fig 7"></p>
+<p> </p>
+<p> </p>
+<p>En el lado del VPS, se habilitó IP forwarding en el kernel (<strong>net.ipv4.ip_forward = 1</strong>) y reglas NAT vía iptables (<strong>PostUp/PostDown</strong>) para permitir el reenvío de paquetes entre la interfaz del túnel y la interfaz pública.</p>
+<p><img src="enrut" alt="Fig 8"></p>
+<p> </p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-wazuh-detección-y-respuesta-activa">🛡️ Wazuh: detección y respuesta activa<a href="#-wazuh-detección-y-respuesta-activa" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>Sobre el VPS se desplegó el stack completo de Wazuh (instalador oficial, modalidad all-in-one). Dos configuraciones post-instalación fueron clave:</p>
+<p> </p>
+<p><img src="wazuh1" alt="Fig 9"></p>
+<p> </p>
+<ul>
+<li><strong>Whitelist de IPs de administración</strong> en <code>ossec.conf</code>, para evitar autobloqueos accidentales durante las pruebas de seguridad.</li>
+<li><strong>Active Response con <code>firewall-drop</code></strong>: ante alertas de nivel 5 o superior (fuerza bruta, autenticaciones fallidas repetidas), el Manager inyecta la IP ofensora en iptables durante 24 horas de forma automática.</li>
+</ul>
+<p><strong>Prueba de detección</strong>: se simularon intentos de login con credenciales incorrectas en el cliente Windows 10. Wazuh los identificó, correlacionó y clasificó correctamente como <strong>T1110 – Brute Force</strong> del framework MITRE ATT&amp;CK, con severidad nivel 5 y contador de repeticiones (<code>firedtimes: 8</code>). Una segunda prueba —intento fallido de elevación de privilegios vía UAC con una cuenta­ inexistente— también fue detectada y diferenciada correctamente del primer escenario.</p>
+<p> </p>
+<p><img src="wazuh2" alt="Fig 10"></p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-hardening-adicional">🔧 Hardening adicional<a href="#-hardening-adicional" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>En el VPS:</p>
+<ul>
+<li>Puerto SSH no estándar, login como root deshabilitado, autenticación por contraseña desactivada, acceso exclusivo vía llaves <strong>Ed25519</strong>.</li>
+<li>Firewall local (UFW) con denegación por defecto: solo el puerto UDP de WireGuard queda abierto públicamente; los servicios de Wazuh (1514/1515/443) y Syslog (514) quedan restringidos exclusivamente a la subred de la VPN.</li>
+</ul>
+<p> </p>
+<p><img src="ufw" alt="Fig 11"></p>
+<h2 id="nbsp"> <a href="#nbsp" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p> </p>
+<h2 id="-resultados-de-validación">✅ Resultados de validación<a href="#-resultados-de-validación" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<table>
+  <thead>
+      <tr>
+          <th>Componente</th>
+          <th>Resultado</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Red / pfSense</td>
+          <td>Comunicación estable, enrutamiento correcto, escaneo de puertos bloqueado al 100%</td>
+      </tr>
+      <tr>
+          <td>Active Directory</td>
+          <td>Equipos unidos al dominio, autenticación centralizada operativa</td>
+      </tr>
+      <tr>
+          <td>WireGuard</td>
+          <td>Handshake exitoso, túnel activo, comunicación estable entre redes remotas</td>
+      </tr>
+      <tr>
+          <td>Wazuh</td>
+          <td>Agentes conectados, eventos recibidos, alertas correctamente clasificadas bajo MITRE ATT&amp;CK</td>
+      </tr>
+  </tbody>
+</table>
+<p> </p>
+<h2 id="-próximos-pasos">💡 Próximos pasos<a href="#-próximos-pasos" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<ul>
+<li>Extender el agente Wazuh a la totalidad de los equipos del entorno (por ahora limitado a los dos hosts principales por recursos del lab).</li>
+<li>Implementar MFA para el acceso administrativo a AD, pfSense y el dashboard de Wazuh.</li>
+<li>Rotar periódicamente las llaves del túnel WireGuard y las credenciales SSH del VPS.</li>
+<li>Evaluar un segundo nodo de VPS en alta disponibilidad, para eliminar el punto único de falla de la conectividad hacia la nube.</li>
+</ul>
+
+      </div></div>
+
+  
+    
+<div class="pagination">
+  <div class="pagination__title">
+    <span class="pagination__title-h"></span>
+    <hr />
+  </div>
+  <div class="pagination__buttons">
+    
+      <a href="http://localhost:1313/Netrunner/posts/mcp-telegram/" class="button inline prev">
+        &lt; [<span class="button__text">Del JSON a Telegram: Pipeline de Alertas con IA sobre Wazuh y Agente MCP para Análisis Forense</span>]
+      </a>
+    
+    
+      ::
+    
+    
+      <a href="http://localhost:1313/Netrunner/posts/luckyshot/" class="button inline next">
+         [<span class="button__text">Análisis Forense de un Servidor Linux Comprometido - HTB Sherlock: LuckyShot</span>] &gt;
+      </a>
+    
+  </div>
+</div>
+
+
+  
+
+  
+    
+
+  
+</article>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    <div class="copyright">
+      <span>© 2026 Raúl Torres</span>
+      <span style="margin: 0 10px;">•</span>
+      <a href="https://www.linkedin.com/in/ra%C3%BAl-torres-733061400/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+  
+</div>
+
+</body>
+</html>

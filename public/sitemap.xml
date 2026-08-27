@@ -2,6 +2,57 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://localhost:1313/Netrunner/tags/deepseek/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/posts/mcp-telegram/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/docker/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/ia/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/mcp/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/pfsense/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/posts/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/proyecto/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/telegram/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/wazuh/</loc>
+    <lastmod>2026-08-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/activedirectory/</loc>
+    <lastmod>2026-08-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/arquitectura/</loc>
+    <lastmod>2026-08-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/posts/lab_de_monitoreo_h%C3%ADbrido/</loc>
+    <lastmod>2026-08-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/redes/</loc>
+    <lastmod>2026-08-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/Netrunner/tags/wireguard/</loc>
+    <lastmod>2026-08-22T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/Netrunner/posts/luckyshot/</loc>
     <lastmod>2026-05-21T00:00:00+00:00</lastmod>
   </url><url>
@@ -11,20 +62,8 @@
     <loc>http://localhost:1313/Netrunner/tags/dfir/</loc>
     <lastmod>2026-05-21T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/Netrunner/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>http://localhost:1313/Netrunner/tags/linuxforensic/</loc>
     <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/Netrunner/posts/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/Netrunner/tags/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/Netrunner/tags/arquitectura/</loc>
-    <lastmod>2026-05-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/Netrunner/posts/red_segura2/</loc>
     <lastmod>2026-05-08T00:00:00+00:00</lastmod>
@@ -36,12 +75,6 @@
     <lastmod>2026-05-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/Netrunner/tags/openvpn/</loc>
-    <lastmod>2026-05-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/Netrunner/tags/pfsense/</loc>
-    <lastmod>2026-05-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/Netrunner/tags/redes/</loc>
     <lastmod>2026-05-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/Netrunner/tags/suricata/</loc>
@@ -64,9 +97,6 @@
   </url><url>
     <loc>http://localhost:1313/Netrunner/tags/openstack/</loc>
     <lastmod>2026-04-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/Netrunner/tags/activedirectory/</loc>
-    <lastmod>2026-04-22T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/Netrunner/posts/reaper-ntlm-relay/</loc>
     <lastmod>2026-04-22T00:00:00+00:00</lastmod>

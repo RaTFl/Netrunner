@@ -6,8 +6,92 @@
     <description>Recent content in Tags on The Netrunner Blog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Thu, 21 May 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 27 Aug 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/Netrunner/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>DeepSeek</title>
+      <link>http://localhost:1313/Netrunner/tags/deepseek/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/deepseek/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Docker</title>
+      <link>http://localhost:1313/Netrunner/tags/docker/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/docker/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>IA</title>
+      <link>http://localhost:1313/Netrunner/tags/ia/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/ia/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>MCP</title>
+      <link>http://localhost:1313/Netrunner/tags/mcp/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/mcp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>PfSense</title>
+      <link>http://localhost:1313/Netrunner/tags/pfsense/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/pfsense/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Proyecto</title>
+      <link>http://localhost:1313/Netrunner/tags/proyecto/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/proyecto/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Telegram</title>
+      <link>http://localhost:1313/Netrunner/tags/telegram/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/telegram/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Wazuh</title>
+      <link>http://localhost:1313/Netrunner/tags/wazuh/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/wazuh/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>ActiveDirectory</title>
+      <link>http://localhost:1313/Netrunner/tags/activedirectory/</link>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/activedirectory/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Arquitectura</title>
+      <link>http://localhost:1313/Netrunner/tags/arquitectura/</link>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/arquitectura/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Redes</title>
+      <link>http://localhost:1313/Netrunner/tags/redes/</link>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/redes/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Wireguard</title>
+      <link>http://localhost:1313/Netrunner/tags/wireguard/</link>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/tags/wireguard/</guid>
+      <description></description>
+    </item>
     <item>
       <title>BlueTeam</title>
       <link>http://localhost:1313/Netrunner/tags/blueteam/</link>
@@ -30,13 +114,6 @@
       <description></description>
     </item>
     <item>
-      <title>Arquitectura</title>
-      <link>http://localhost:1313/Netrunner/tags/arquitectura/</link>
-      <pubDate>Fri, 08 May 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/Netrunner/tags/arquitectura/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>DMZ</title>
       <link>http://localhost:1313/Netrunner/tags/dmz/</link>
       <pubDate>Fri, 08 May 2026 00:00:00 +0000</pubDate>
@@ -55,20 +132,6 @@
       <link>http://localhost:1313/Netrunner/tags/openvpn/</link>
       <pubDate>Fri, 08 May 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/Netrunner/tags/openvpn/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>PfSense</title>
-      <link>http://localhost:1313/Netrunner/tags/pfsense/</link>
-      <pubDate>Fri, 08 May 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/Netrunner/tags/pfsense/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Redes</title>
-      <link>http://localhost:1313/Netrunner/tags/redes/</link>
-      <pubDate>Fri, 08 May 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/Netrunner/tags/redes/</guid>
       <description></description>
     </item>
     <item>
@@ -104,13 +167,6 @@
       <link>http://localhost:1313/Netrunner/tags/openstack/</link>
       <pubDate>Sun, 26 Apr 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/Netrunner/tags/openstack/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>ActiveDirectory</title>
-      <link>http://localhost:1313/Netrunner/tags/activedirectory/</link>
-      <pubDate>Wed, 22 Apr 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/Netrunner/tags/activedirectory/</guid>
       <description></description>
     </item>
     <item>
