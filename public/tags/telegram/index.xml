@@ -6,14 +6,21 @@
     <description>Recent content in Telegram on The Netrunner Blog</description>
     <generator>Hugo</generator>
     <language>es</language>
-    <lastBuildDate>Thu, 27 Aug 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Sep 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/Netrunner/tags/telegram/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>De la Alerta al Bloqueo: Respuesta a Incidentes con un Botón en Telegram, n8n y Mínimo Privilegio</title>
+      <link>http://localhost:1313/Netrunner/posts/de_la_alerta_al_bloque/</link>
+      <pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/Netrunner/posts/de_la_alerta_al_bloque/</guid>
+      <description>&lt;p&gt; &lt;/p&gt;&#xA;&lt;h2 id=&#34;el-objetivo&#34;&gt;El objetivo&lt;/h2&gt;&#xA;&lt;p&gt;En el post anterior (&lt;a href=&#34;https://ratfl.github.io/Netrunner/posts/mcp-telegram/&#34;&gt;Del JSON a Telegram&lt;/a&gt;) dejé resuelto el problema de la &lt;em&gt;visibilidad&lt;/em&gt;: las alertas críticas llegaban traducidas a Telegram, y un agente MCP separado permitía investigación forense bajo demanda a través de la interfaz de Cherry Studio. Pero las dos capas compartían una limitación de diseño: &lt;strong&gt;ambas eran de solo lectura.&lt;/strong&gt; Podía enterarme de un ataque y podía investigarlo, pero para responder tenía que abrir una terminal y SSH a mano.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Del JSON a Telegram: Pipeline de Alertas con IA sobre Wazuh y Agente MCP para Análisis Forense</title>
       <link>http://localhost:1313/Netrunner/posts/mcp-telegram/</link>
       <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/Netrunner/posts/mcp-telegram/</guid>
-      <description>&lt;h2 id=&#34;el-objetivo&#34;&gt;El objetivo&lt;/h2&gt;&#xA;&lt;p&gt;Quería resolver dos problemas distintos del mismo lab: primero, que las alertas críticas de Wazuh llegaran traducidas y legibles a mi celular sin que tuviera que estar pegado al dashboard; segundo, tener una forma de pedirle a una IA un análisis forense profundo bajo demanda, sin que ese análisis dependiera de estar frente al SIEM.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;El resultado son &lt;strong&gt;dos capas independientes&lt;/strong&gt;, no un único &amp;ldquo;agente que todo lo hace&amp;rdquo;:&lt;/p&gt;</description>
+      <description>&lt;p&gt; &lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;p&gt; &lt;/p&gt;&#xA;&lt;h2 id=&#34;el-objetivo&#34;&gt;El objetivo&lt;/h2&gt;&#xA;&lt;p&gt;Quería resolver dos problemas distintos del mismo lab: primero, que las alertas críticas de Wazuh llegaran traducidas y legibles a mi celular sin que tuviera que estar pegado al dashboard; segundo, tener una forma de pedirle a una IA un análisis forense profundo bajo demanda, sin que ese análisis dependiera de estar frente al SIEM.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;&lt;code&gt;El resultado son dos capas independientes, no un único &amp;quot;agente que todo lo hace&amp;quot;:&lt;/code&gt;&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

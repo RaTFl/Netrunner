@@ -13,7 +13,7 @@
       <link>http://localhost:1313/Netrunner/posts/mcp-telegram/</link>
       <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/Netrunner/posts/mcp-telegram/</guid>
-      <description>&lt;h2 id=&#34;el-objetivo&#34;&gt;El objetivo&lt;/h2&gt;&#xA;&lt;p&gt;Quería resolver dos problemas distintos del mismo lab: primero, que las alertas críticas de Wazuh llegaran traducidas y legibles a mi celular sin que tuviera que estar pegado al dashboard; segundo, tener una forma de pedirle a una IA un análisis forense profundo bajo demanda, sin que ese análisis dependiera de estar frente al SIEM.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;El resultado son &lt;strong&gt;dos capas independientes&lt;/strong&gt;, no un único &amp;ldquo;agente que todo lo hace&amp;rdquo;:&lt;/p&gt;</description>
+      <description>&lt;p&gt; &lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;p&gt; &lt;/p&gt;&#xA;&lt;h2 id=&#34;el-objetivo&#34;&gt;El objetivo&lt;/h2&gt;&#xA;&lt;p&gt;Quería resolver dos problemas distintos del mismo lab: primero, que las alertas críticas de Wazuh llegaran traducidas y legibles a mi celular sin que tuviera que estar pegado al dashboard; segundo, tener una forma de pedirle a una IA un análisis forense profundo bajo demanda, sin que ese análisis dependiera de estar frente al SIEM.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;&lt;code&gt;El resultado son dos capas independientes, no un único &amp;quot;agente que todo lo hace&amp;quot;:&lt;/code&gt;&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Infraestructura Segura Multi-Sitio: Integración de Domain Controller y pfSense con Wazuh SIEM en VPS</title>

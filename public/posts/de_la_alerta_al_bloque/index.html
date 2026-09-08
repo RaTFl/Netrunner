@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/Netrunner/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=Netrunner/livereload" data-no-instant defer></script>
+  
+    <title>De la Alerta al Bloqueo: Respuesta a Incidentes con un Botón en Telegram, n8n y Mínimo Privilegio :: The Netrunner Blog</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cómo cerré el loop de mi SOC casero: de recibir alertas enriquecidas por IA a poder bloquear una IP con un botón desde el celular, sin sacrificar auditoría ni mínimo privilegio." />
+<meta name="keywords" content="" />
+
+  <meta name="robots" content="noodp" />
+
+<link rel="canonical" href="http://localhost:1313/Netrunner/posts/de_la_alerta_al_bloque/" />
+
+
+
+
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/buttons.min.86f6b4c106b6c6eb690ae5203d36b442c1f66f718ff4e8164fa86cf6c61ad641.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/code.min.d529ea4b2fb8d34328d7d31afc5466d5f7bc2f0bc9abdd98b69385335d7baee4.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/fonts.min.5bb7ed13e1d00d8ff39ea84af26737007eb5051b157b86fc24487c94f3dc8bbe.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/footer.min.eb8dfc2c6a7eafa36cd3ba92d63e69e849e2200e0002a228d137f236b09ecd75.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/gist.min.a751e8b0abe1ba8bc53ced52a38b19d8950fe78ca29454ea8c2595cf26aad5c0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/header.min.75c7eb0e2872d95ff48109c6647d0223a38db52e2561dd87966eb5fc7c6bdac6.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/main.min.36833afd348409fc6c3d09d0897c5833d9d5bf1ff31f5e60ea3ee42ce2b1268c.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/menu.min.3c17467ebeb3d38663dce68f71f519901124fa5cbb4519b2fb0667a21e9aca39.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/pagination.min.bbb986dbce00a5ce5aca0504b7925fc1c581992a4bf57f163e5d69cc1db7d836.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/post.min.e6dddd258e64c83e05cec0cd49c05216742d42fc8ecbfbe6b67083412b609bd3.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/syntax.min.a0773cce9310cb6d8ed23e50f005448facf29a53001b57e038828daa466b25c0.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/terminal.min.e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.css">
+
+  
+  <link rel="stylesheet" href="http://localhost:1313/Netrunner/css/terms.min.b81791663c3790e738e571cdbf802312390d30e4b1d8dc9d814a5b5454d0ac11.css">
+
+
+
+
+
+
+
+<link rel="shortcut icon" href="http://localhost:1313/Netrunner/favicon.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/Netrunner/apple-touch-icon.png">
+
+
+<meta name="twitter:card" content="summary" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="De la Alerta al Bloqueo: Respuesta a Incidentes con un Botón en Telegram, n8n y Mínimo Privilegio">
+<meta property="og:description" content="Cómo cerré el loop de mi SOC casero: de recibir alertas enriquecidas por IA a poder bloquear una IP con un botón desde el celular, sin sacrificar auditoría ni mínimo privilegio." />
+<meta property="og:url" content="http://localhost:1313/Netrunner/posts/de_la_alerta_al_bloque/" />
+<meta property="og:site_name" content="The Netrunner Blog" />
+
+  <meta property="og:image" content="http://localhost:1313/Netrunner/og-image.png">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+
+
+  <meta property="article:published_time" content="2026-09-03 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/Netrunner/css/custom.css">
+
+
+</head>
+<body>
+
+
+<div class="container">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="http://localhost:1313/Netrunner/">
+        <div class="logo" style="font-family: monospace;">
+          The Netrunner Blog
+        </div>
+      </a>
+    </div>
+    
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/Netrunner/about/">Acerca de</a></li>
+        
+      
+        
+          <li><a href="/Netrunner/posts/">Posts</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
+  </div>
+  
+  <div class="subtitle" style="
+    font-size: 1em;
+    opacity: 0.85;
+    margin-top: 8px;
+    font-family: monospace;
+    color: #aaa;
+  ">
+    Walkthroughs, laboratorios y análisis de Ciberseguridad
+  </div>
+  
+  
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
+    
+      
+        
+          <li><a href="/Netrunner/about/" >Acerca de</a></li>
+        
+      
+        
+          <li><a href="/Netrunner/posts/" >Posts</a></li>
+        
+      
+      
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<article class="post">
+  <h1 class="post-title">
+    <a href="http://localhost:1313/Netrunner/posts/de_la_alerta_al_bloque/">De la Alerta al Bloqueo: Respuesta a Incidentes con un Botón en Telegram, n8n y Mínimo Privilegio</a>
+  </h1>
+  <div class="post-meta"><time class="post-date">2026-09-03</time></div>
+
+  
+    <span class="post-tags">
+      
+      #<a href="http://localhost:1313/Netrunner/tags/proyecto/">Proyecto</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/n8n/">n8n</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/ia/">IA</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/wazuh/">Wazuh</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/telegram/">Telegram</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/ufw/">UFW</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/deepseek/">DeepSeek</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/abuseipdb/">AbuseIPDB</a>&nbsp;
+      
+      #<a href="http://localhost:1313/Netrunner/tags/secops/">SecOps</a>&nbsp;
+      
+    </span>
+  
+  
+
+
+  
+    <div class="table-of-contents">
+      <h2>
+        Índice
+      </h2>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#el-objetivo">El objetivo</a></li>
+    <li><a href="#-arquitectura">🗺️ Arquitectura:</a></li>
+    <li><a href="#-humano-en-el-loop-como-principio-de-arquitectura">🧠 Humano en el Loop como principio de Arquitectura</a></li>
+    <li><a href="#-el-botón-que-ejecuta-código-real">🎮 El botón que ejecuta código real</a></li>
+    <li><a href="#el-script-no-confía-en-su-propio-input">El script no confía en su propio input</a></li>
+    <li><a href="#-auditoría-que-resiste-incluso-si-el-sistema-es-comprometido">🔒 Auditoría que resiste incluso si el sistema es comprometido</a></li>
+    <li><a href="#-el-error-que-reveló-un-problema-de-diseño-no-de-código">🐞 El error que reveló un problema de diseño, no de código</a></li>
+    <li><a href="#-nuevas-reglas-en-wazuh-el-siem-también-vigila-hacia-adentro">🧪 Nuevas reglas en Wazuh: el SIEM también vigila hacia adentro</a></li>
+    <li><a href="#probar-sin-gastar-cuota-ni-contaminar-producción">Probar sin gastar cuota ni contaminar producción</a></li>
+    <li><a href="#-riesgos-que-decidí-aceptar">⚠️ Riesgos que decidí aceptar</a></li>
+    <li><a href="#-próximos-pasos">💡 Próximos pasos</a></li>
+  </ul>
+</nav>
+    </div>
+  
+
+  <div class="post-content"><div>
+        <p> </p>
+<h2 id="el-objetivo">El objetivo<a href="#el-objetivo" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>En el post anterior (<a href="https://ratfl.github.io/Netrunner/posts/mcp-telegram/">Del JSON a Telegram</a>) dejé resuelto el problema de la <em>visibilidad</em>: las alertas críticas llegaban traducidas a Telegram, y un agente MCP separado permitía investigación forense bajo demanda a través de la interfaz de Cherry Studio. Pero las dos capas compartían una limitación de diseño: <strong>ambas eran de solo lectura.</strong> Podía enterarme de un ataque y podía investigarlo, pero para responder tenía que abrir una terminal y SSH a mano.</p>
+<p>Este post documenta el cierre de ese loop, convertir una alerta de Wazuh en una acción real de firewall, disparada con un botón, sin convertir el bot de Telegram en un vector de escalada de privilegios sobre mi propia VPS.</p>
+<p> </p>
+<p><strong>El nuevo flujo queda así:</strong></p>
+<ol>
+<li>La <strong>capa de detección</strong> sigue siendo Wazuh, con reglas custom y nuevas reglas destinadas también a vigilar lo que ocurre dentro de mis propios contenedores.</li>
+<li>La <strong>capa de enriquecimiento</strong> se traslada de un script monolítico en Python a un <strong>orquestador n8n</strong>, que consulta AbuseIPDB además de DeepSeek antes de decidir qué mostrar.</li>
+<li>Una <strong>capa de acción</strong>, nueva: un botón &ldquo;Bloquear IP&rdquo; en Telegram que termina ejecutando <code>ufw insert deny</code> en la VPS a través de un usuario Linux incapaz de hacer cualquier otra acción.</li>
+</ol>
+<p> </p>
+<blockquote>
+<p>El objetivo no era conseguir que Telegram tuviera acceso al firewall.
+Sino más bien conseguir que una acción iniciada desde Telegram pudiera llegar al firewall sin darle a Telegram, ni al LLM, acceso directo a él.</p>
+</blockquote>
+<p> </p>
+<p><img src="4.png" alt="Fig 4">
+<code>Primera alerta de ataque real en curso, momento en el cual aproveche de probar el flujo de bloqueo presionando el botón &quot;Bloquear IP&quot;</code></p>
+<p> </p>
+<p><img src="5.png" alt="Fig 5">
+<code>Comprobación del bloqueo de la IP atacante en UFW en la VPS</code></p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-arquitectura">🗺️ Arquitectura:<a href="#-arquitectura" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p><img src="esquema.png" alt="Fig 8"></p>
+<p>La pieza que quiero destacar de este diagrama es que <strong>el bot de Telegram nunca toca el firewall directamente.</strong> El camino real es: Telegram → n8n → SSH con clave dedicada → un usuario Linux sin shell útil → un único script → <code>sudo</code> limitado a ese único binario. Cada salto es un punto donde, si algo se compromete río arriba, el radio de daño sigue estando acotado.</p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-humano-en-el-loop-como-principio-de-arquitectura">🧠 Humano en el Loop como principio de Arquitectura<a href="#-humano-en-el-loop-como-principio-de-arquitectura" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>En el diseño teórico es tentador crear un agente autónomo que detecte, analice y bloquee amenazas sin fricción humana. Sin embargo, no haberlo construido así fue una decisión de diseño deliberada, basada en tres principios de ciberseguridad:</p>
+<ol>
+<li>
+<p><strong>Costo asimétrico del error:</strong> Las acciones (como bloquear una IP) son fáciles de revertir, pero un agente autónomo ejecutando sobre falsos positivos solo multiplica las interrupciones autoinfligidas (ej. bloquear tu propia IP o la salida NAT de una oficina).</p>
+</li>
+<li>
+<p><strong>Mitigación de Log Poisoning (Prompt Injection):</strong> Dado que los logs alimentan la detección, un atacante que logre inyectar instrucciones en los logs podría manipular a un agente ejecutor. Mantener al LLM estrictamente como asesor y redactador, jamás como ejecutor, anula este vector por diseño.</p>
+</li>
+<li>
+<p><strong>Trazabilidad y Responsabilidad:</strong> El log de auditoría exige una autoría clara. Un clic manual genera un punto de responsabilidad que un flujo 100% autónomo destruye.</p>
+</li>
+</ol>
+<p>El nivel de autonomía debe ser proporcional al radio de daño de la acción. Redactar mal un reporte tiene un costo bajo; ejecutar un sudo equivocado en producción, no. Por eso, el LLM analiza, AbuseIPDB enriquece y n8n prepara, pero la autoridad final para ejecutar es siempre humana.</p>
+<p><img src="1.jpeg" alt="Fig 1"></p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-el-botón-que-ejecuta-código-real">🎮 El botón que ejecuta código real<a href="#-el-botón-que-ejecuta-código-real" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>En Telegram, los botones inline a diferencia de los teclados habituales, no se envían como mensajes de texto en el chat, sino que van &ldquo;pegados&rdquo; directamente debajo de un mensaje específico. Al presionarlos, el cliente de Telegram no escribe nada en la conversación; en su lugar, la API genera internamente un evento llamado callback_query.</p>
+<p>Este callback_query es esencialmente un paquete de datos que viaja hacia el bot conteniendo un identificador único y una carga útil (payload o callback_data), que en nuestro caso incluye la IP objetivo.</p>
+<p>Estos botones no ejecutan nada por sí mismos: son solo una señal que un sistema externo debe escuchar e interpretar. En este flujo, el proceso funciona así:</p>
+<ol>
+<li>
+<p>Recepción del evento: Un flujo de n8n recibe el callback_query enviado por la API de Telegram.</p>
+</li>
+<li>
+<p>Extracción de parámetros: n8n parsea el objeto JSON y extrae la IP que venía embebida en el callback_data del botón.</p>
+</li>
+<li>
+<p>Ejecución remota limitada: Abre una conexión SSH hacia la VPS utilizando un usuario dedicado (netblock), completamente aislado del usuario con el que administro el resto de la infraestructura.</p>
+</li>
+<li>
+<p>Hardening y Mínimo Privilegio: Ese usuario tiene una única entrada permitida en el archivo sudoers, limitada a un binario exacto (/usr/local/bin/block-ip.sh). No hay comodines de shell (*), ni recorridos de directorio (..), lo que evita cualquier posibilidad de inyección de argumentos o escalada de privilegios desde el lado de n8n.</p>
+</li>
+</ol>
+<p><img src="2.png" alt="Fig 2"></p>
+<p> </p>
+<hr>
+<p> </p>
+<p> </p>
+<h2 id="el-script-no-confía-en-su-propio-input">El script no confía en su propio input<a href="#el-script-no-confía-en-su-propio-input" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p><code>block-ip.sh</code> recibe la IP como argumento, pero no asume que llegó limpia solo porque viene de un flujo &ldquo;de confianza&rdquo;:</p>
+<ul>
+<li>Valida que cada octeto esté en rango <code>0–255</code>, un regex que solo verifica la <em>forma</em> (<code>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}</code>) deja pasar cosas como <code>999.999.999.999</code>.</li>
+<li>Antes de insertar la regla, revisa si UFW ya tiene una entrada idéntica para esa IP, para evitar reglas duplicadas que solo ensucian la tabla y complican la auditoría.</li>
+<li>Solo entonces se ejecuta el <code>ufw insert</code>.</li>
+</ul>
+<p>Ninguna de estas dos validaciones es atípica, pero es exactamente el tipo de detalle que se salta cuando el objetivo inmediato es &ldquo;que funcione&rdquo;, y que después se paga caro cuando alguien tiene que auditar por qué el firewall tiene 40 reglas para la misma IP.</p>
+<p><img src="3.png" alt="Fig 3"></p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-auditoría-que-resiste-incluso-si-el-sistema-es-comprometido">🔒 Auditoría que resiste incluso si el sistema es comprometido<a href="#-auditoría-que-resiste-incluso-si-el-sistema-es-comprometido" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>Un botón que bloquea direcciones IP sin dejar un registro claro es una solución a medias. Por eso, cada vez que el script block-ip.sh actua, deja constancia en <strong>/var/log/soc-autoblock/actions.log</strong> (en formato JSON Lines) aplicando tres medidas clave:</p>
+<ol>
+<li>
+<p><strong>Evitar que las notas se mezclen (Escritura atómica con flock):</strong> Si dos alertas ocurren exactamente al mismo tiempo, el sistema se asegura de que escriban una por una. Así se evita que el registro final quede corrupto o ilegible.</p>
+</li>
+<li>
+<p><strong>Nadie puede borrar el pasado (Atributo chattr +a):</strong> El archivo se configura para que solo se le pueda añadir información al final, nunca modificar ni borrar lo anterior. Ni siquiera el propio script tiene permiso para borrar sus huellas. Si un atacante logra tomar el control con el mismo nivel de acceso que el script, aun así no podrá borrar el historial de sus acciones.</p>
+</li>
+<li>
+<p><strong>Mantener la protección con el tiempo (Integración con logrotate):</strong> Cuando los archivos de registro se renuevan periódicamente para no llenar el disco, la protección de &ldquo;solo añadir&rdquo; se vuelve a aplicar automáticamente al nuevo archivo. Sin este detalle, la seguridad se perdería en la primera rotación de registros.</p>
+</li>
+</ol>
+<p>Es una implementación sencilla (apenas unas líneas de código) pero garantiza un registro de auditoría confiable, incluso si parte del sistema ha sido atacado.</p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-el-error-que-reveló-un-problema-de-diseño-no-de-código">🐞 El error que reveló un problema de diseño, no de código<a href="#-el-error-que-reveló-un-problema-de-diseño-no-de-código" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>El problema: Al presionar &ldquo;Bloquear IP&rdquo;, el firewall sí aplicaba el bloqueo, pero el mensaje en Telegram se quedaba congelado sin confirmar nada. El sistema funcionaba en el fondo, pero la pantalla mentía.</p>
+<p><strong>¿Por qué pasó?</strong></p>
+<p>n8n (el orquestador de la automatización) tardaba unos segundos de más en realizar las tareas de seguridad por SSH. Para cuando intentaba avisarle a Telegram &ldquo;ya terminé&rdquo;, la ventana de tiempo que Telegram da para responder a un clic de botón ya había vencido. Al caducar esa respuesta, Telegram daba un error y la automatización se detenia a mitad de camino, sin alcanzar a cambiar el texto del mensaje para avisar al analista.</p>
+<p><strong>La solución y la lección:</strong></p>
+<p>Se modificó el flujo en n8n para que, incluso si la confirmación rápida a Telegram falla por tiempo, el proceso continúe y actualice el mensaje en pantalla de todos modos.</p>
+<p><strong>La lección principal:</strong> en respuesta a incidentes, la interfaz es tan crítica como la acción. Si un analista no ve la confirmación, dudará del automatismo y volverá a hacerlo a mano por SSH, arruinando el propósito de la herramienta.</p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-nuevas-reglas-en-wazuh-el-siem-también-vigila-hacia-adentro">🧪 Nuevas reglas en Wazuh: el SIEM también vigila hacia adentro<a href="#-nuevas-reglas-en-wazuh-el-siem-también-vigila-hacia-adentro" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>Ahora hay procesos con capacidad de ejecutar <code>sudo</code> en la VPS, y contenedores Docker corriendo servicios propios (Supabase, el servidor MCP, n8n, etc.). Eso justificó tres reglas nuevas en <code>local_rules.xml</code>, todas validadas con <code>wazuh-logtest</code> antes de tocar producción:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Regla</th>
+          <th>Nivel</th>
+          <th>Propósito</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>100050</code></td>
+          <td>0</td>
+          <td>Silencia el ruido de <em>healthcheck</em> de los contenederos de Supabase, filtrando por <code>docker.Actor.Attributes.com.docker.compose.project</code> en vez de por nombre de contenedor</td>
+      </tr>
+      <tr>
+          <td><code>100060</code></td>
+          <td>12 (MITRE T1609)</td>
+          <td>Alerta por sesiones de shell interactiva dentro de contenedores</td>
+      </tr>
+      <tr>
+          <td><code>100061</code></td>
+          <td>12 (MITRE T1609)</td>
+          <td>Detecta patrones de shell reversa, acceso a credenciales y payloads basados en intérpretes, vía PCRE2</td>
+      </tr>
+  </tbody>
+</table>
+<p> </p>
+<p><strong>Dos decisiones de diseño aquí valen la pena explicar:</strong></p>
+<ol>
+<li><strong>Filtrar por la &ldquo;identidad&rdquo; del proyecto, no por su nombre.</strong></li>
+</ol>
+<p>Los nombres de los contenedores engañan. Según cómo se levante el entorno, Docker puede bautizar a un contenedor con nombres poco predecibles (como realtime-dev.supabase-realtime). Si creamos un filtro de seguridad que dependa de buscar un nombre o prefijo exacto, a la mínima variación la regla se va a romper.</p>
+<p>En lugar de eso, la regla busca un atributo interno y estable (docker.Actor.Attributes.com.docker.compose.project). Básicamente, no le preguntamos al contenedor &ldquo;¿cómo te llamas?&rdquo;, sino &ldquo;¿a qué proyecto perteneces?&rdquo;. Ese pequeño cambio conceptual hace que nuestros filtros sean robustos y sobrevivan a los nombres dinámicos.</p>
+<ol start="2">
+<li><strong>Probar qué pasa cuando dos reglas chocan.</strong></li>
+</ol>
+<p>En un sistema de monitoreo, puedes tener una regla que dice &ldquo;¡Alerta, actividad sospechosa!&rdquo; y otra que dice &ldquo;Tranquilo, esto es solo un chequeo de rutina (ignorar)&rdquo;.</p>
+<p>Es muy fácil probar que ambas reglas funcionan bien por separado y darlas por buenas. Pero el verdadero problema de diseño ocurre cuando un mismo evento hace saltar las dos reglas al mismo tiempo. ¿Quién gana?</p>
+<p>La validación más crítica aquí no fue probar cada regla de forma aislada, sino forzar un escenario donde ambas compitan por el mismo evento. Había que confirmar explícitamente que el motor de reglas respeta la jerarquía y que la regla de &ldquo;ignorar&rdquo; silencia correctamente a la de &ldquo;alerta&rdquo;, evitando que el sistema nos inunde de falsos positivos.</p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="probar-sin-gastar-cuota-ni-contaminar-producción">Probar sin gastar cuota ni contaminar producción<a href="#probar-sin-gastar-cuota-ni-contaminar-producción" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>Para simular el pipeline completo de principio a fin (IP maliciosa entrando por n8n, pasando por AbuseIPDB, llegando a Telegram) sin quemar la cuota gratuita de AbuseIPDB ni ensuciar el log de auditoría real, uso el feature de <em>Pin Data</em> de n8n combinado con IPs del rango reservado <strong>RFC 5737</strong> (<code>203.0.113.0/24</code>). Son IPs que por definición no resuelven a nada real, así que cualquier bloqueo de prueba es inofensivo y cualquier respuesta simulada de AbuseIPDB puede fijarse manualmente sin llamar a la API real.</p>
+<p><img src="6.png" alt="Fig 6">
+<code>Flujo A = Detección → Enriquecimiento → Notificación</code>
+<strong>Recibe alertas de Wazuh vía webhook, enriquece la IP de origen con AbuseIPDB, genera el análisis con la LLM y notifica a Telegram con botones de acción.</strong></p>
+<p><img src="7.png" alt="Fig 7">
+<code>Flujo B = Callback → Acción → Auditoría</code>
+<strong>Escucha las pulsaciones de los botones de Telegram, ejecuta block-ip.sh en la VPS vía el usuario restringido netblock, y confirma la acción editando el mensaje original.</strong></p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-riesgos-que-decidí-aceptar">⚠️ Riesgos que decidí aceptar<a href="#-riesgos-que-decidí-aceptar" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<p>Un detalle que creo que distingue a un proyecto documentado en serio de uno que solo presume que &ldquo;funciona&rdquo;: nombrar explícitamente lo que <em>no</em> está resuelto.</p>
+<ul>
+<li><strong>Wazuh tiene acceso al socket de Docker.</strong> Es un riesgo real (ese acceso podría usarse para pivotear entre contenedores) aceptado en este caso porque toda la red es interna y no hay puertos de Wazuh expuestos a Internet. Si eso cambiara, la decisión también tendría que cambiar.</li>
+<li><strong>Contenedores efímeros del servidor MCP</strong> (nombres autogenerados tipo <code>gallant_beaver</code>) quedan visibles en los logs que Wazuh ingiere. Todavía no manejan datos sensibles, pero ya está anotado como punto a revisar, un log envenenado deliberadamente podría, en teoría, intentar manipular a un LLM que lea esos logs como parte de un flujo de análisis.</li>
+</ul>
+<p>Ninguno de los dos bloquea el proyecto. Los dos están en la lista de seguimiento.</p>
+<p> </p>
+<hr>
+<p> </p>
+<h2 id="-próximos-pasos">💡 Próximos pasos<a href="#-próximos-pasos" class="hanchor" ariaLabel="Anchor">#</a> </h2>
+<ol>
+<li><strong>Migrar de <em>polling</em> a webhook nativo</strong> (<code>Telegram Trigger</code>), lo que además elimina de raíz la clase de bug descrita arriba con <code>callback_query_id</code>.</li>
+<li><strong>Correlacionar el log de auditoría con el contexto de AbuseIPDB</strong> en el momento del bloqueo, no solo en el momento de la alerta.</li>
+<li><strong>Interfaz de consulta del log de auditoría</strong> vía Telegram o CLI, para no tener que hacer <code>cat</code> manual sobre un archivo append-only.</li>
+</ol>
+<p> </p>
+<hr>
+<p> </p>
+<p><em>Este proyecto sigue vivo, el próximo post probablemente cubra la migración de nodos o agregar un flujo de desbloqueo en caso de bloqueos accidentales, lo que se resuelva primero.</em></p>
+
+      </div></div>
+
+  
+    
+<div class="pagination">
+  <div class="pagination__title">
+    <span class="pagination__title-h"></span>
+    <hr />
+  </div>
+  <div class="pagination__buttons">
+    
+    
+    
+      <a href="http://localhost:1313/Netrunner/posts/mcp-telegram/" class="button inline next">
+         [<span class="button__text">Del JSON a Telegram: Pipeline de Alertas con IA sobre Wazuh y Agente MCP para Análisis Forense</span>] &gt;
+      </a>
+    
+  </div>
+</div>
+
+
+  
+
+  
+    
+
+  
+</article>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    <div class="copyright">
+      <span>© 2026 Raúl Torres</span>
+      <span style="margin: 0 10px;">•</span>
+      <a href="https://www.linkedin.com/in/ra%C3%BAl-torres-733061400/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+  
+</div>
+
+</body>
+</html>
