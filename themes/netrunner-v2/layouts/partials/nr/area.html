@@ -1,0 +1,11 @@
+{{- $area := .Params.area | default "" -}}
+{{- if not $area -}}
+  {{- $dir := "" -}}
+  {{- with .File }}{{ $dir = lower .Dir }}{{ end -}}
+  {{- if or (in $dir "de_la_alerta") (in $dir "mcp-telegram") -}}{{- $area = "Automatización" -}}
+  {{- else if or (in $dir "red_segura") (in $dir "lab_de_monitoreo") -}}{{- $area = "IT" -}}
+  {{- else if or (in $dir "vantage") (in $dir "luckyshot") (in $dir "reaper") -}}{{- $area = "DFIR" -}}
+  {{- else if or (in $dir "/ot/") (in $dir "modbus") (in $dir "opc-ua") (in $dir "fortigate") (in $dir "ics") -}}{{- $area = "OT/ICS" -}}
+  {{- else -}}{{- $area = "General" -}}{{- end -}}
+{{- end -}}
+{{- return $area -}}

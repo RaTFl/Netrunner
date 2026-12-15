@@ -1,0 +1,3 @@
+{{ $area := partial "nr/area.html" . }}
+<article class="article-row" data-category="{{ $area }}" data-search="{{ .Title }} {{ .Description }} {{ delimit (.Params.tags | default (slice)) " " }}">
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time><div><span class="category">{{ $area }}{{ with .Params.content_type }} · {{ . }}{{ end }}</span><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description | default .Summary | plainify | truncate 185 }}</p>{{ partial "nr/tags.html" . }}</div><a class="read-button" href="{{ .RelPermalink }}">Leer artículo</a></article>

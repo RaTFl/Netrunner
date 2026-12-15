@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="shell reading"><a class="back-link" href="{{ site.Home.RelPermalink }}#blog">← Volver al portafolio</a>
+<header class="post-head"><p class="eyebrow">{{ if eq .Section "posts" }}{{ partial "nr/area.html" . }} / BITÁCORA{{ else }}NETRUNNER{{ end }}</p><h1>{{ .Title }}</h1>
+{{ if eq .Section "posts" }}<p class="post-meta">{{ .Date.Format "02/01/2006" }} · {{ .ReadingTime }} min de lectura{{ with .Params.content_type }} · {{ . }}{{ end }}</p>{{ end }}
+{{ with .Description }}<p class="post-deck">{{ . }}</p>{{ end }}
+{{ partial "nr/tags.html" . }}</header>
+<div class="reading-layout">{{ if and (eq .Section "posts") (gt (len .TableOfContents) 32) }}<aside class="toc"><b>Contenido</b>{{ .TableOfContents }}</aside>{{ end }}<article class="prose">{{ .Content }}</article></div>
+{{ if eq .Section "posts" }}<section class="related"><h2>Más publicaciones</h2>{{ range first 3 (where (where site.RegularPages "Section" "posts") "Permalink" "ne" .Permalink) }}{{ partial "nr/row.html" . }}{{ end }}</section>{{ end }}
+</div>{{ end }}

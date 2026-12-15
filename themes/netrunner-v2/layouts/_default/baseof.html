@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ site.LanguageCode | default "es" }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d0e">
+<title>{{ if .IsHome }}Netrunner — Raúl Torres | Ciberseguridad IT/OT{{ else }}{{ .Title }} | Netrunner{{ end }}</title>
+<meta name="description" content="{{ .Description | default site.Params.description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="stylesheet" href="{{ "netrunner/style.css" | relURL }}">
+</head><body><a class="skip" href="#main">Saltar al contenido</a>
+<header class="header"><div class="shell nav"><a class="brand" href="{{ site.Home.RelPermalink }}#inicio" aria-label="Netrunner, inicio"><span class="brand-icon">›_</span><span>NETRUNNER<span class="brand-dot">.</span><small>RAÚL TORRES</small></span></a><button id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span></span><span></span><span></span></button><nav id="nav-links" aria-label="Navegación principal"><a href="{{ site.Home.RelPermalink }}#proyectos">Proyectos</a><a href="{{ site.Home.RelPermalink }}#ot">OT/ICS</a><a href="{{ site.Home.RelPermalink }}#blog">Blog</a><a href="{{ site.Home.RelPermalink }}#perfil">Sobre mí</a></nav><a class="nav-git" href="https://github.com/ratfl" target="_blank" rel="noopener">GitHub <span>↗</span></a></div></header>
+
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer><div class="shell footer-inner"><div><a class="brand" href="{{ site.Home.RelPermalink }}#inicio"><span class="brand-icon">›_</span><span>NETRUNNER<span class="brand-dot">.</span></span></a><p>© 2026 Raúl Torres · Portafolio técnico</p></div><a href="https://ratfl.github.io/Netrunner/" target="_blank" rel="noopener">Blog en GitHub Pages ↗</a><a href="{{ site.Home.RelPermalink }}#inicio">Volver arriba ↑</a></div></footer>
+
+<script src="{{ "netrunner/app.js" | relURL }}" defer></script>
+</body></html>

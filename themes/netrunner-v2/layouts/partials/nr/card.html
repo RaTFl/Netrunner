@@ -1,0 +1,9 @@
+{{ $area := partial "nr/area.html" . }}
+<article class="card">
+{{ $cover := .Params.cover }}
+{{ $image := false }}
+{{ if $cover }}{{ if reflect.IsMap $cover }}{{ with $cover.image }}{{ $image = $.Resources.GetMatch . }}{{ end }}{{ else }}{{ $image = .Resources.GetMatch $cover }}{{ end }}{{ end }}
+{{ if not $image }}{{ $image = .Resources.GetMatch "{*portada*,*Portada*,*arquitectura*,*diagrama*,*esquema*}.*" }}{{ end }}
+{{ if $image }}<div class="card-art"><img src="{{ $image.RelPermalink }}" alt="Imagen del proyecto" loading="lazy"></div>
+{{ else }}<div class="card-art"><div class="diagram"><div class="dbox em">{{ $area }}</div><div class="linkline"></div><div class="dbox">LAB</div><div class="linkline"></div><div class="dbox">EVIDENCIA</div></div><span class="art-caption">ESQUEMA CONCEPTUAL</span></div>{{ end }}
+<div class="card-body"><span class="category">{{ $area }}</span><h3>{{ .Title }}</h3><p>{{ .Description | default .Summary | plainify | truncate 155 }}</p>{{ partial "nr/tags.html" . }}<a class="read-button" href="{{ .RelPermalink }}">Ver proyecto</a></div></article>
