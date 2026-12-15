@@ -1,7 +1,7 @@
 baseURL = "https://ratfl.github.io/Netrunner/"
 languageCode = "es"
 title = "The Netrunner Blog"
-theme = "hugo-theme-terminal"
+theme = ["netrunner-v2", "hugo-theme-terminal"]
 
 [params]
   contentTypeName = "posts"
