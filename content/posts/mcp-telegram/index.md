@@ -1,3 +1,4 @@
+
 ---
 title: "Del JSON a Telegram: Pipeline de Alertas con IA sobre Wazuh y Agente MCP para Análisis Forense"
 date: 2026-08-27
@@ -16,10 +17,17 @@ description: "Un pipeline automático enriquece con IA las alertas críticas de 
 
 Quería resolver dos problemas distintos del mismo lab: primero, que las alertas críticas de Wazuh llegaran traducidas y legibles a mi celular sin que tuviera que estar pegado al dashboard; segundo, tener una forma de pedirle a una IA un análisis forense profundo bajo demanda, sin que ese análisis dependiera de estar frente al SIEM.
 
-**`El resultado son dos capas independientes, no un único "agente que todo lo hace":`**
+**`El resultado son dos capas independientes:`**
 
-1. Un **pipeline automático y pasivo** -> un script en el propio Wazuh Manager que enriquece con IA solo las alertas que superan un filtro de reglas, y las empuja a Telegram.
-2. Un **agente MCP interactivo** -> invocado manualmente desde Cherry Studio, que le da a un LLM acceso de solo lectura a los logs reales para hacer investigación forense bajo demanda.
+1. Capa Pasiva (Alertas en Tiempo Real): Un script en Python integrado en Wazuh que aplica flood control, enriquece las alertas críticas con IA y las envía resumidas a Telegram.
+2. Capa Activa (Análisis Forense Bajo Demanda): Un Agente MCP aislado en un contenedor Docker efímero y en modo solo lectura (:ro), al que un analista puede consultar desde un cliente local (Cherry Studio) para investigar logs crudos de Wazuh sin exponer la infraestructura.
+
+
+💡 `¿Por qué esta arquitectura y qué es MCP?`
+
+Al administrar un SIEM, enfrentas dos problemas comunes:
+
+
 
 &nbsp;
 
