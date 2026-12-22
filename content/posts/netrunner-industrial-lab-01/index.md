@@ -129,6 +129,16 @@ La escala del primer registro permite representar, por ejemplo, el 59,00 % media
 
 No debe confundirse una dirección PDU basada en cero con la numeración de registros utilizada en la documentación de un fabricante. Tampoco debe interpretarse el identificador de unidad como un mecanismo de autenticación.
 
+### Lectura directa de los registros Modbus
+
+Para comprobar la correspondencia entre las variables del proceso y su representación digital, realicé una lectura periódica de los nueve holding registers mediante un cliente Modbus TCP de diagnóstico.
+
+La observación de los registros permite identificar las variaciones del nivel y volumen del tanque, así como las transiciones de la bomba, la válvula y el estado lógico del PLC.
+
+Esta comprobación complementa la información presentada por la HMI y permite validar la coherencia entre la telemetría industrial y el mapa de registros definido.
+
+![Lectura en terminal de los holding registers en terminal](images/Lectura-protocolo-terminal.png)
+
 ### Análisis del tráfico con Wireshark
 
 La captura de red permitió observar el patrón de comunicación normal: una solicitud de lectura seguida de su respuesta correspondiente, aproximadamente una vez por segundo.
