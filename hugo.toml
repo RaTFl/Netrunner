@@ -40,6 +40,8 @@ theme = ["netrunner-v2", "hugo-theme-terminal"]
 [outputs]
   home = ["HTML", "RSS"]
 
+[markup.goldmark.renderer]
+  unsafe = true
 
 # Configuración del menú al final del archivo
 [menu]

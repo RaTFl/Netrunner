@@ -5,10 +5,10 @@ date: 2026-08-22
 draft: false
 tags: ["Redes", "Arquitectura", "pfSense", "ActiveDirectory", "Wireguard"]
 description: "Diseño e implementación de un lab con Domain Controller, cliente Windows 10, firewall pfSense y un SIEM Wazuh alojado en un VPS externo, interconectados por un túnel VPN site-to-site con WireGuard."
-
-
-
-
+area: "IT"
+content_type: "proyecto"
+status: "completado"
+featured: true
 ---
 
 

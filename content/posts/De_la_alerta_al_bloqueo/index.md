@@ -3,6 +3,10 @@ title: "De la Alerta al Bloqueo: Respuesta a Incidentes con un Botón en Telegra
 date: 2026-09-03
 tags: [Proyecto, n8n, IA, Wazuh, Telegram, UFW, DeepSeek, AbuseIPDB, SecOps]
 description: "Cómo cerré el loop de mi SOC casero: de recibir alertas enriquecidas por IA a poder bloquear una IP con un botón desde el celular, sin sacrificar auditoría ni mínimo privilegio."
+area: "IT"
+content_type: "proyecto"
+status: "completado"
+featured: true
 ---
 &ensp;
 
